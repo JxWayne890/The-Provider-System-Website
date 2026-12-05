@@ -335,7 +335,7 @@ export default function ContactFormSection({
                                         Sending request…
                                     </>
                                 ) : (
-                                    'Request a website and lead-flow review'
+                                    'Get my free website preview'
                                 )}
                             </button>
                             <p className={cn('mt-4 text-center text-xs leading-5', isDark ? 'text-white/65' : 'text-muted')}>

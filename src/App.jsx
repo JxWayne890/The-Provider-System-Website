@@ -19,6 +19,7 @@ const PlaybookPage = lazy(() => import('./pages/PlaybookPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ProcessPage = lazy(() => import('./pages/ProcessPage'));
 const StartPage = lazy(() => import('./pages/StartPage'));
+const PricingPage = lazy(() => import('./pages/PricingPage'));
 const FAQPage = lazy(() => import('./pages/FAQPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const SmsConsentPage = lazy(() => import('./pages/SmsConsentPage'));
@@ -28,7 +29,7 @@ function LoadingFallback() {
     return (
         <div role="status" className="grid min-h-[70dvh] place-items-center bg-background pt-32">
             <div className="flex items-center gap-3 text-sm font-bold text-muted">
-                <span className="h-5 w-5 animate-spin rounded-full border-2 border-accent border-t-transparent" aria-hidden="true" />
+                <span className="h-5 w-5 animate-spin rounded-full border-2 border-sun border-t-transparent" aria-hidden="true" />
                 Loading page…
             </div>
         </div>
@@ -51,11 +52,11 @@ function App() {
             <ScrollToTop />
             <a
                 href="#main-content"
-                className="fixed left-4 top-3 z-[200] -translate-y-24 rounded-full bg-sun px-5 py-3 text-sm font-bold text-primary shadow-lg transition focus:translate-y-0"
+                className="fixed left-4 top-3 z-[200] -translate-y-24 rounded-full bg-sun px-5 py-3 text-sm font-bold text-ink shadow-lg transition focus:translate-y-0"
             >
                 Skip to main content
             </a>
-            <div className="min-h-screen bg-background text-dark">
+            <div className="min-h-screen bg-ink text-bone">
                 <Navbar />
                 <div id="main-content" tabIndex="-1">
                     <Suspense fallback={<LoadingFallback />}>
@@ -74,6 +75,7 @@ function App() {
                             <Route path="/about" element={<AboutPage />} />
                             <Route path="/process" element={<ProcessPage />} />
                             <Route path="/start" element={<StartPage />} />
+                            <Route path="/pricing" element={<PricingPage />} />
                             <Route path="/faq" element={<FAQPage />} />
                             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                             <Route path="/sms-consent" element={<SmsConsentPage />} />

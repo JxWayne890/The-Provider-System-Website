@@ -39,6 +39,7 @@ const routeEntries = [
   { path: '/about' },
   { path: '/process' },
   { path: '/start' },
+  { path: '/pricing' },
   { path: '/faq' },
   { path: '/privacy-policy' },
   { path: '/sms-consent' },

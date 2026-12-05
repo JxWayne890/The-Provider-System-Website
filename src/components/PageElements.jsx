@@ -109,25 +109,24 @@ export function SectionHeading({ eyebrow, title, description, align = 'left', da
 }
 
 export function SystemReviewCTA({
-    eyebrow = 'West Texas website and lead systems',
-    title = 'Make the next lead easier to find and follow.',
-    description = 'Share the website, lead-flow, or follow-up problem you want to fix. John will review the context and recommend a practical next step.',
+    eyebrow = 'Free website preview',
+    title = 'See your new website before you pay a dime.',
+    description = 'Type your business name on our homepage and watch a site build itself in seconds. Like it? We\u2019ll design the real one free and send you a private link within two business days.',
 }) {
     return (
-        <section className="bg-sand px-5 py-16 sm:px-8 md:py-20 lg:px-12">
-            <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-primary text-white shadow-lift lg:grid-cols-[1fr_auto] lg:items-center">
-                <div className="p-8 sm:p-10 lg:p-14">
-                    <p className="eyebrow mb-4 text-sun">{eyebrow}</p>
-                    <h2 className="font-heading text-3xl font-semibold tracking-[-0.035em] md:text-4xl">
-                        {title}
-                    </h2>
-                    <p className="mt-4 max-w-2xl leading-7 text-white/65">{description}</p>
+        <section className="bg-ink px-5 py-20 sm:px-8 md:py-28 lg:px-12">
+            <div className="noise relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-sun/25 bg-gradient-to-br from-sun/[0.12] via-white/[0.02] to-transparent lg:grid lg:grid-cols-[1fr_auto] lg:items-center">
+                <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-ember/25 blur-3xl" aria-hidden="true" />
+                <div className="relative p-8 sm:p-10 lg:p-14">
+                    <p className="eyebrow mb-5">{eyebrow}</p>
+                    <h2 className="font-heading text-3xl font-semibold tracking-[-0.045em] text-bone md:text-5xl">{title}</h2>
+                    <p className="mt-5 max-w-2xl leading-7 text-fog">{description}</p>
                 </div>
-                <div className="border-t border-white/10 p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-14">
-                    <Link to="/start" className="button-primary w-full justify-center text-center sm:w-auto">
-                        Request a website and lead-flow review
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <div className="relative flex flex-col gap-3 p-8 pt-0 sm:p-10 sm:pt-0 lg:p-14">
+                    <Link to="/" className="button-primary w-full justify-center sm:w-auto">
+                        Build my site live <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
+                    <a href="tel:+13252495191" className="button-secondary w-full justify-center sm:w-auto">Call (325) 249-5191</a>
                 </div>
             </div>
         </section>
