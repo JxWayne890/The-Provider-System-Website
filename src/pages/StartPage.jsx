@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ClipboardCheck, PhoneCall, Search, Waypoints } from 'lucide-react';
+import { ArrowRight, Check, ClipboardCheck, Search, Waypoints } from 'lucide-react';
 import SEO from '../components/SEO';
 import ContactFormSection from '../components/ContactFormSection';
 import { PageHero, SectionHeading } from '../components/PageElements';
@@ -39,10 +39,6 @@ export default function StartPage() {
                         <a href="#contact" className="button-primary">
                             Start the short form
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                        <a href="tel:+13252495191" className="button-ghost-dark">
-                            <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                            Call (325) 249-5191
                         </a>
                     </>
                 }

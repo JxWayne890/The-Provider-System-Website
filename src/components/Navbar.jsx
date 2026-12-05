@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Phone, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import Logo from './Logo';
 import { serviceGroups, services } from '../data/siteContent';
 import { cn } from '../lib/cn';
@@ -139,9 +139,6 @@ export default function Navbar() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <a href="tel:+13252495191" className="hidden h-11 items-center gap-2 rounded-full px-4 text-sm text-bone/75 transition hover:text-bone xl:flex" aria-label="Call The Provider System at 325 249 5191">
-                        <Phone className="h-4 w-4 text-sun" aria-hidden="true" /> (325) 249-5191
-                    </a>
                     <Link to="/start" className="button-primary hidden !min-h-11 sm:inline-flex">
                         Free preview <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
@@ -181,7 +178,6 @@ export default function Navbar() {
                             ))}
                         </ul>
                         <Link to="/start" className="button-primary mt-10 w-full !min-h-14">Get my free preview</Link>
-                        <a href="tel:+13252495191" className="button-secondary mt-3 w-full !min-h-14"><Phone className="h-4 w-4" /> (325) 249-5191</a>
                     </div>
                 </div>
             )}

@@ -291,7 +291,7 @@ export function Process() {
 /* ───────── FAQ ───────── */
 export const HOME_FAQ = [
     { q: 'Who builds the websites?', a: 'John and the team at The Provider System in San Angelo, Texas. Every site is designed and built by hand for one business. No templates, no outsourcing.' },
-    { q: 'Do you only work in West Texas?', a: 'We’re based in San Angelo and know West Texas best (Abilene, Midland–Odessa, Lubbock and the Concho Valley), but we build for service businesses anywhere in Texas and beyond.' },
+    { q: 'Do you only work in Texas?', a: 'No. We’re based in San Angelo, Texas, but we build for service businesses anywhere. Everything happens online: your preview, your feedback and your launch.' },
     ...pricingFaq,
     { q: 'Will my website show up on Google?', a: 'Every site is built with search in mind: a page for each main service, real local content, fast load times and structured data that tells Google what you do and where. Rankings take time and depend on competition, but we give you the strongest possible foundation.' },
 ];
@@ -305,7 +305,7 @@ export function FAQ() {
                 <div>
                     <p className="eyebrow">Questions</p>
                     <h2 id="faq-title" className="section-title mt-5 text-bone">Straight answers.</h2>
-                    <p className="mt-5 text-fog">Something not here? Call <a href="tel:+13252495191" className="text-bone underline decoration-sun underline-offset-4">(325) 249-5191</a>.</p>
+                    <p className="mt-5 text-fog">Something not here? Email <a href="mailto:theprovidersystem@gmail.com" className="text-bone underline decoration-sun underline-offset-4">theprovidersystem@gmail.com</a>.</p>
                 </div>
                 <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
                     {HOME_FAQ.map((item, i) => {
@@ -356,9 +356,6 @@ export function FinalCTA() {
                             See my free website <ArrowRight className="h-5 w-5" />
                         </a>
                     </Magnetic>
-                    <a href="tel:+13252495191" className="button-secondary !min-h-16 !px-8 !text-base">
-                        <Phone className="h-4 w-4" /> (325) 249-5191
-                    </a>
                 </div>
                 <p className="mt-8 text-sm text-fog">Free preview in two business days · No contracts · You own everything</p>
             </div>

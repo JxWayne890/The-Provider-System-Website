@@ -74,7 +74,6 @@ Project previews use stored desktop and mobile launch screenshots. Current clien
 ## Contact
 
 - Website: https://theprovidersystem.com
-- Phone: (325) 249-5191
 - Email: theprovidersystem@gmail.com
 - Founder: John W Johnson
 - Website and lead-flow review: https://theprovidersystem.com/start

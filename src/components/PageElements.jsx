@@ -126,7 +126,7 @@ export function SystemReviewCTA({
                     <Link to="/" className="button-primary w-full justify-center sm:w-auto">
                         Build my site live <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
-                    <a href="tel:+13252495191" className="button-secondary w-full justify-center sm:w-auto">Call (325) 249-5191</a>
+                    <a href="mailto:theprovidersystem@gmail.com" className="button-secondary w-full justify-center sm:w-auto">Email us</a>
                 </div>
             </div>
         </section>

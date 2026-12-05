@@ -1,5 +1,4 @@
 const BASE_URL = 'https://theprovidersystem.com';
-const BUSINESS_PHONE = '+1-325-249-5191';
 const BUSINESS_EMAIL = 'theprovidersystem@gmail.com';
 const WEST_TEXAS_SERVICE_AREAS = [
     { "@type": "AdministrativeArea", "name": "West Texas" },
@@ -22,7 +21,6 @@ export function buildOrganizationSchema() {
         "@id": `${BASE_URL}/#organization`,
         "name": "The Provider System",
         "url": BASE_URL,
-        "telephone": BUSINESS_PHONE,
         "email": BUSINESS_EMAIL,
         "logo": {
             "@type": "ImageObject",
@@ -34,7 +32,6 @@ export function buildOrganizationSchema() {
         },
         "contactPoint": {
             "@type": "ContactPoint",
-            "telephone": BUSINESS_PHONE,
             "email": BUSINESS_EMAIL,
             "contactType": "customer service",
             "availableLanguage": "English",
@@ -224,7 +221,6 @@ export function buildLocalBusinessSchema() {
         "url": BASE_URL,
         "logo": `${BASE_URL}/favicon.svg`,
         "image": `${BASE_URL}/og-fallback.png`,
-        "telephone": BUSINESS_PHONE,
         "email": BUSINESS_EMAIL,
         "founder": {
             "@type": "Person",
@@ -233,7 +229,6 @@ export function buildLocalBusinessSchema() {
         "description": "The Provider System builds websites, local SEO foundations, lead follow-up, CRM workflows, automation, and custom tools for West Texas service businesses.",
         "contactPoint": {
             "@type": "ContactPoint",
-            "telephone": BUSINESS_PHONE,
             "email": BUSINESS_EMAIL,
             "contactType": "sales and customer service",
             "availableLanguage": "English",

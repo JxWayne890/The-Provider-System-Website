@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { industries } from '../data/siteContent';
@@ -60,9 +60,6 @@ export default function Footer() {
                             <Link to="/start" className="button-primary">
                                 Get my free preview <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                             </Link>
-                            <a href="tel:+13252495191" className="inline-flex items-center gap-2 text-sm text-bone/80 hover:text-sun" aria-label="Call The Provider System at 325 249 5191">
-                                <Phone className="h-4 w-4" aria-hidden="true" /> (325) 249-5191
-                            </a>
                             <a href="mailto:theprovidersystem@gmail.com" className="inline-flex items-center gap-2 text-sm text-bone/80 hover:text-sun">
                                 <Mail className="h-4 w-4" aria-hidden="true" /> theprovidersystem@gmail.com
                             </a>

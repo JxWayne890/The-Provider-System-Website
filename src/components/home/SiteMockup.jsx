@@ -101,7 +101,7 @@ export default function SiteMockup({ brief, style = 'bold', variant = 'desktop',
                             <div style={{ display: 'flex', alignItems: 'center', gap: 30, fontSize: 14, color: t.soft, fontWeight: 500 }}>
                                 <span>Services</span><span>Reviews</span><span>Service area</span><span>About</span>
                                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 18px', borderRadius: 99, background: accent, color: '#fff', fontWeight: 700 }}>
-                                    <Phone size={14} /> {brief.phone}
+                                    <Phone size={14} /> {brief.phone || 'Call now'}
                                 </span>
                             </div>
                         )}
@@ -129,7 +129,7 @@ export default function SiteMockup({ brief, style = 'bold', variant = 'desktop',
                                 </span>
                                 {!phone && (
                                     <span style={{ padding: '16px 24px', borderRadius: style === 'classic' ? 6 : 99, border: `1px solid ${t.line}`, fontWeight: 600, fontSize: 16 }}>
-                                        Call {brief.phone}
+                                        {brief.phone ? `Call ${brief.phone}` : 'Call us today'}
                                     </span>
                                 )}
                             </div>
@@ -216,7 +216,7 @@ export default function SiteMockup({ brief, style = 'bold', variant = 'desktop',
                         <span style={{ display: 'inline-block', marginTop: phone ? 14 : 0, padding: '14px 22px', borderRadius: 99, background: '#fff', color: '#0B0B10', fontWeight: 700, fontSize: 15 }}>{brief.trade.cta}</span>
                     </div>
                     <div style={{ padding: `${phone ? 22 : 30}px ${pad}px 60px`, fontSize: 12, color: t.soft }}>
-                        © {new Date().getFullYear()} {brief.name}{brief.city ? ` · ${brief.city}, TX` : ''}
+                        © {new Date().getFullYear()} {brief.name}{brief.city ? ` · ${brief.city}` : ''}
                     </div>
                 </div>
 

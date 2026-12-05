@@ -147,7 +147,7 @@ export default async function handler(req, res) {
 
     if (!process.env.RESEND_API_KEY) {
         console.error('Contact notification is unavailable: RESEND_API_KEY is not configured.');
-        return res.status(503).json({ error: 'The form is temporarily unavailable. Please call or email directly.' });
+        return res.status(503).json({ error: 'The form is temporarily unavailable. Please email theprovidersystem@gmail.com directly.' });
     }
 
     try {
@@ -200,12 +200,12 @@ export default async function handler(req, res) {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
             console.error('Resend API error:', data);
-            return res.status(502).json({ error: 'The form could not send. Please call or email directly.' });
+            return res.status(502).json({ error: 'The form could not send. Please email theprovidersystem@gmail.com directly.' });
         }
 
         return res.status(200).json({ success: true });
     } catch (error) {
         console.error('Contact form server error:', error);
-        return res.status(500).json({ error: 'The form could not send. Please call or email directly.' });
+        return res.status(500).json({ error: 'The form could not send. Please email theprovidersystem@gmail.com directly.' });
     }
 }

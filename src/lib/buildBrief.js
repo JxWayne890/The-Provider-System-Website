@@ -218,6 +218,8 @@ const CITIES = [
     'El Paso', 'Corpus Christi', 'Tyler', 'Longview', 'Lufkin', 'Bryan', 'College Station', 'Round Rock',
     'Georgetown', 'Frisco', 'Plano', 'McKinney', 'Arlington', 'Denton', 'Mansfield', 'Kerrville',
     'Fredericksburg', 'New Braunfels', 'San Marcos', 'Laredo', 'McAllen', 'Brownsville', 'Beaumont',
+    'Denver', 'Phoenix', 'Nashville', 'Miami', 'Chicago', 'Seattle', 'San Diego', 'Atlanta', 'Toronto', 'Vancouver',
+    'London', 'Manchester', 'Dublin', 'Sydney', 'Melbourne', 'Auckland', 'Cape Town', 'Dubai', 'Singapore', 'Berlin',
 ];
 
 const titleCase = (value) =>
@@ -258,7 +260,7 @@ export function parseBusiness(raw) {
     const comma = input.split(/,|\s+[-–—|]\s+/);
     if (comma.length > 1) {
         name = comma[0];
-        city = comma.slice(1).join(' ').replace(/\b(tx|texas)\b\.?/gi, '').trim();
+        city = comma.slice(1).join(' ').replace(/\b(tx|texas)\b\.?$/gi, '').trim();
     } else {
         const inMatch = input.match(/^(.*?)\s+in\s+([a-z .']+)$/i);
         if (inMatch) {
@@ -292,7 +294,7 @@ export function buildBrief(raw, place) {
         city,
         trade,
         initials: initialsOf(name),
-        phone: place?.phone || '(325) 555-0142',
+        phone: place?.phone || '',
         rating: place?.rating ?? null,
         reviewCount: place?.reviewCount ?? null,
         reviews: place?.reviews || [],
@@ -303,11 +305,39 @@ export function buildBrief(raw, place) {
     };
 }
 
-export const EXAMPLES = [
-    'Smith Roofing, Abilene',
-    'Concho Valley Plumbing, San Angelo',
-    'Lone Star Air & Heat, Midland',
-    'Hub City Lawn Co, Lubbock',
-    'Big Country Pest Control',
-    'Permian Fence & Welding, Odessa',
+// ── Endless random examples for the hero typewriter ──
+const NAME_ROOTS = [
+    'Summit', 'Ironwood', 'Blue Ridge', 'Harbor', 'Evergreen', 'True North', 'Red Rock', 'Bayside', 'Granite',
+    'Riverbend', 'Northern Lights', 'Golden Gate', 'Maple Leaf', 'Southern Cross', 'Copper Creek', 'Lakeshore',
+    'Highland', 'Pioneer', 'Atlas', 'Bluebird', 'Cedar & Pine', 'Silver Line', 'Sunrise', 'Coastal', 'Brightway',
+    'Smith', 'Garcia', 'Patel', "O'Connor", 'Nguyen', 'Okafor', 'Rossi', 'Tanaka', 'Silva', 'Murphy', 'Dubois',
+    'Schmidt', 'Haddad', 'Kowalski', 'Johansson', 'Martinez', 'Campbell', 'Mendes', 'Walsh', 'Fischer', 'Reyes',
 ];
+const TRADE_WORDS = [
+    'Roofing', 'Plumbing', 'Air & Heat', 'Electric', 'Lawn Co.', 'Landscaping', 'Cleaning Co.', 'Pest Control',
+    'Concrete', 'Fence & Gate', 'Auto Detailing', 'Tree Service', 'Builders', 'Pool Care', 'Movers',
+    'Pressure Washing', 'HVAC', 'Drain & Sewer', 'Solar & Electric', 'Remodeling',
+];
+const WORLD_CITIES = [
+    'Austin', 'Denver', 'Phoenix', 'Nashville', 'Miami', 'Chicago', 'Seattle', 'San Diego', 'Boise', 'Charlotte',
+    'Toronto', 'Vancouver', 'Calgary', 'London', 'Manchester', 'Glasgow', 'Dublin', 'Sydney', 'Melbourne',
+    'Brisbane', 'Auckland', 'Cape Town', 'Johannesburg', 'Nairobi', 'Lagos', 'Dubai', 'Singapore', 'Lisbon',
+    'Barcelona', 'Berlin', 'Amsterdam', 'Mexico City', 'Abilene', 'San Angelo', 'Lubbock', 'Tulsa', 'Atlanta',
+];
+
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+export function randomExample() {
+    return `${pick(NAME_ROOTS)} ${pick(TRADE_WORDS)}, ${pick(WORLD_CITIES)}`;
+}
+
+/** A shuffled stream of examples that never repeats the previous one. */
+export function exampleStream() {
+    let last = '';
+    return () => {
+        let next = randomExample();
+        while (next === last) next = randomExample();
+        last = next;
+        return next;
+    };
+}

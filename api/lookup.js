@@ -83,8 +83,7 @@ export default async function handler(req, res) {
                 'X-Goog-Api-Key': key,
                 'X-Goog-FieldMask': FIELD_MASK,
             },
-            // Bias toward Texas when no state was typed.
-            body: JSON.stringify({ textQuery: /,|\btx\b|texas/i.test(q) ? q : `${q} Texas`, pageSize: 3 }),
+            body: JSON.stringify({ textQuery: q, pageSize: 3 }),
         });
 
         if (!search.ok) {

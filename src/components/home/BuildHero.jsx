@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Loader2, MapPin, Monitor, Smartphone, Sparkles, Star, X } from 'lucide-react';
 import SiteMockup from './SiteMockup';
-import { EXAMPLES, buildBrief, parseBusiness } from '../../lib/buildBrief';
+import { buildBrief, exampleStream, parseBusiness, randomExample } from '../../lib/buildBrief';
 import { getLeadAttribution, trackEvent } from '../../lib/analytics';
 import { cn } from '../../lib/cn';
 
@@ -11,27 +11,53 @@ const STYLES = [
     { key: 'classic', label: 'Classic' },
 ];
 
+// Endless, randomized "typing" demo: blink ~2x, type, hold, delete, repeat.
 function useTypewriter(active) {
-    const [text, setText] = useState('');
+    const [state, setState] = useState({ text: '', typing: false });
     useEffect(() => {
         if (!active) return undefined;
-        let i = 0;
+        const next = exampleStream();
+        let word = next();
         let pos = 0;
-        let deleting = false;
+        let phase = 'idle';
         let timer;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const tick = () => {
-            const word = EXAMPLES[i % EXAMPLES.length];
-            pos += deleting ? -1 : 1;
-            setText(word.slice(0, pos));
-            let delay = deleting ? 28 : 62;
-            if (!deleting && pos === word.length) { deleting = true; delay = 1600; }
-            else if (deleting && pos === 0) { deleting = false; i += 1; delay = 350; }
-            timer = setTimeout(tick, delay);
+            if (phase === 'idle') {
+                phase = 'type';
+            } else if (phase === 'type') {
+                pos += 1;
+                setState({ text: word.slice(0, pos), typing: true });
+                if (pos >= word.length) phase = 'hold';
+                timer = setTimeout(tick, phase === 'hold' ? 2300 : 45 + Math.random() * 55);
+                if (phase === 'hold') setState({ text: word, typing: false });
+                return;
+            } else if (phase === 'hold') {
+                phase = 'delete';
+            } else if (phase === 'delete') {
+                pos -= 1;
+                setState({ text: word.slice(0, pos), typing: pos > 0 });
+                if (pos <= 0) {
+                    word = next();
+                    phase = 'idle';
+                    timer = setTimeout(tick, 1100);
+                    return;
+                }
+                timer = setTimeout(tick, 22);
+                return;
+            }
+            timer = setTimeout(tick, 40);
         };
-        timer = setTimeout(tick, 700);
+        if (reduce) {
+            // no animation: just rotate a full example every few seconds
+            const rotate = () => { setState({ text: next(), typing: false }); timer = setTimeout(rotate, 3500); };
+            timer = setTimeout(rotate, 0);
+        } else {
+            timer = setTimeout(tick, 1700); // caret blinks a couple of times first
+        }
         return () => clearTimeout(timer);
     }, [active]);
-    return text;
+    return state;
 }
 
 const domainOf = (name) => `${(name || 'yourbusiness').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '').slice(0, 26) || 'yourbusiness'}.com`;
@@ -53,6 +79,7 @@ export default function BuildHero() {
     const timers = useRef([]);
 
     const typewriter = useTypewriter(!input && !focused && !submitted);
+    const [chips] = useState(() => { const set = new Set(); while (set.size < 3) set.add(randomExample()); return [...set]; });
 
     const liveText = submitted || input;
     const brief = useMemo(() => buildBrief(liveText, place), [liveText, place]);
@@ -150,14 +177,14 @@ export default function BuildHero() {
             <div className="wide-shell grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-16">
                 {/* left: the prompt */}
                 <div className="relative">
-                    <p className="eyebrow animate-rise">Website design for service businesses · Texas</p>
+                    <p className="eyebrow animate-rise">Website design for service businesses</p>
                     <h1 id="hero-title" className="mt-6 font-heading text-[2.9rem] font-semibold leading-[0.92] tracking-[-0.06em] text-bone sm:text-6xl lg:text-[4.1rem] xl:text-[5rem] 2xl:text-[5.6rem]">
                         <span className="block animate-rise [animation-delay:.08s]">Type your business.</span>
                         <span className="serif ember-text block animate-rise pr-2 [animation-delay:.26s]">Watch it become a website.</span>
                     </h1>
                     <p className="mt-7 max-w-xl animate-rise text-lg leading-8 text-fog [animation-delay:.36s]">
                         No templates to scroll through. Your name, your trade, your town, built live in about three seconds.
-                        If you like it, we’ll build the real one free.
+                        Any business, anywhere. If you like it, we’ll build the real one free.
                     </p>
 
                     <form
@@ -185,8 +212,8 @@ export default function BuildHero() {
                                 />
                                 {!input && (
                                     <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-lg text-fog/70 sm:text-xl" aria-hidden="true">
-                                        {focused ? 'Business name, city' : typewriter}
-                                        <span className="ml-0.5 inline-block h-6 w-[2px] animate-caret bg-sun" />
+                                        {focused ? 'Business name, city' : typewriter.text}
+                                        <span className={cn('ml-0.5 inline-block h-6 w-[2px] bg-sun', !typewriter.typing && 'animate-caret')} />
                                     </span>
                                 )}
                             </div>
@@ -201,7 +228,7 @@ export default function BuildHero() {
                     {!submitted && (
                         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-fog">
                             <span className="font-data uppercase tracking-[0.18em]">Try</span>
-                            {EXAMPLES.slice(0, 3).map((ex) => (
+                            {chips.map((ex) => (
                                 <button
                                     key={ex}
                                     type="button"
@@ -429,7 +456,7 @@ function ClaimBar({ brief, style, raw, place }) {
             trackEvent('generate_lead', { form_name: 'live_builder' });
         } catch (err) {
             setStatus('idle');
-            setError(err.message || 'That did not send. Call (325) 249-5191 instead.');
+            setError(err.message || 'That did not send. Email theprovidersystem@gmail.com instead.');
         }
     };
 
