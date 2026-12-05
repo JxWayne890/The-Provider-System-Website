@@ -24,7 +24,7 @@ export default function SEO({
 }) {
     // Base configuration
     const siteTitle = 'The Provider System';
-    const defaultDescription = 'The Provider System builds websites and lead systems for West Texas service businesses, connecting local visibility, CRM, and follow-up.';
+    const defaultDescription = 'Professional websites for service businesses from $497, or $99 to start. Based in San Angelo, Texas. Get a free preview of your new website.';
     const defaultUrl = 'https://theprovidersystem.com';
     const defaultImage = `${defaultUrl}/og-fallback.png`;
     const titleAlreadyBranded = title?.includes(siteTitle);

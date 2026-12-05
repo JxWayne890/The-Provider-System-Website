@@ -4,6 +4,7 @@ import { cn } from '../lib/cn';
 import { getLeadAttribution, trackEvent } from '../lib/analytics';
 
 const inquiryOptions = [
+    'Free website preview',
     'Website or redesign',
     'Local SEO or Google Business Profile',
     'Lead follow-up or CRM',
@@ -292,7 +293,7 @@ export default function ContactFormSection({
 
                             <div className="mt-5">
                                 <label htmlFor="contact-message" className={labelClass}>
-                                    Business, location, and project goal
+                                    Business name, city, and current website (if any)
                                 </label>
                                 <textarea
                                     id="contact-message"
@@ -304,7 +305,7 @@ export default function ContactFormSection({
                                     value={formData.message}
                                     onChange={handleChange}
                                     disabled={status === 'sending'}
-                                    placeholder="What business do you run, where do you serve, and what should the website or lead process do better?"
+                                    placeholder="Example: Smith Roofing in Abilene, TX. We only have a Facebook page right now."
                                     className={cn(inputClass, 'min-h-32 resize-y')}
                                 />
                                 <p className={cn('mt-2 text-xs leading-5', isDark ? 'text-white/65' : 'text-muted')}>
@@ -335,7 +336,7 @@ export default function ContactFormSection({
                                         Sending request…
                                     </>
                                 ) : (
-                                    'Request a website and lead-flow review'
+                                    'Get my free website preview'
                                 )}
                             </button>
                             <p className={cn('mt-4 text-center text-xs leading-5', isDark ? 'text-white/65' : 'text-muted')}>

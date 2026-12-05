@@ -6,10 +6,10 @@ import { serviceGroups, services } from '../data/siteContent';
 import { cn } from '../lib/cn';
 
 const primaryNav = [
-    { label: 'Work', to: '/work' },
-    { label: 'West Texas', to: '/texas' },
+    { label: 'Pricing', to: '/pricing' },
+    { label: 'Our Work', to: '/work' },
     { label: 'Industries', to: '/industries' },
-    { label: 'Process', to: '/process' },
+    { label: 'West Texas', to: '/texas' },
     { label: 'About', to: '/about' },
 ];
 
@@ -185,9 +185,9 @@ export default function Navbar() {
                         ))}
                     </div>
 
-                    <div className="hidden xl:block">
+                    <div className="hidden lg:block">
                         <Link to="/start" className="button-primary">
-                            Request a website and lead-flow review
+                            Get my free website preview
                         </Link>
                     </div>
 
@@ -264,7 +264,7 @@ export default function Navbar() {
                         </div>
 
                         <Link to="/start" onClick={closeMenus} className="button-primary mt-8 w-full">
-                            Request a website and lead-flow review
+                            Get my free website preview
                         </Link>
                     </div>
                 </div>

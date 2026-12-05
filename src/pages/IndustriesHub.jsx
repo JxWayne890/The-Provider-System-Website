@@ -28,7 +28,7 @@ export default function IndustriesHub() {
                 actions={
                     <>
                         <Link to="/start" className="button-primary">
-                            Request a website and lead-flow review
+                            Get my free website preview
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                         <Link to="/work" className="button-ghost-dark">

@@ -11,6 +11,8 @@ const serviceLinks = [
 ];
 
 const companyLinks = [
+    ['Pricing', '/pricing'],
+    ['Free website preview', '/start'],
     ['Work', '/work'],
     ['Industries', '/industries'],
     ['Process', '/process'],
@@ -35,16 +37,14 @@ export default function Footer() {
                     <div>
                         <Logo inverted className="mb-7" />
                         <h2 className="max-w-xl font-heading text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">
-                            Websites that win trust. Lead systems that keep the opportunity moving.
+                            Websites that make your phone ring. From $497.
                         </h2>
                         <p className="mt-5 max-w-xl text-base leading-7 text-white/60">
-                            The Provider System builds websites and local visibility for West Texas service
-                            businesses, then connects inquiries to CRM and follow-up. Based in San Angelo;
-                            nationwide remote engagements remain available when the fit is right.
+                            The Provider System builds professional websites for service businesses. Based in San Angelo, Texas, serving West Texas and businesses nationwide. See your site free before you pay.
                         </p>
                         <div className="mt-8 flex flex-col items-start gap-3">
                             <Link to="/start" className="button-primary">
-                                Request a website and lead-flow review
+                                Get my free website preview
                                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                             </Link>
                             <a

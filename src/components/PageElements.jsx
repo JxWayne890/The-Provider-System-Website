@@ -109,9 +109,9 @@ export function SectionHeading({ eyebrow, title, description, align = 'left', da
 }
 
 export function SystemReviewCTA({
-    eyebrow = 'West Texas website and lead systems',
-    title = 'Make the next lead easier to find and follow.',
-    description = 'Share the website, lead-flow, or follow-up problem you want to fix. John will review the context and recommend a practical next step.',
+    eyebrow = 'Free website preview',
+    title = 'See your new website before you pay a dime.',
+    description = 'Send your business name and city. We build a free preview of your new site and send you the link. Sites start at $497, or $99 to start.',
 }) {
     return (
         <section className="bg-sand px-5 py-16 sm:px-8 md:py-20 lg:px-12">
@@ -125,7 +125,7 @@ export function SystemReviewCTA({
                 </div>
                 <div className="border-t border-white/10 p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-14">
                     <Link to="/start" className="button-primary w-full justify-center text-center sm:w-auto">
-                        Request a website and lead-flow review
+                        Get my free website preview
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                 </div>

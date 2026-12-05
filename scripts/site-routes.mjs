@@ -38,6 +38,7 @@ const routeEntries = [
   ...detailEntries('/playbooks', playbooks, 'playbook', true),
   { path: '/about' },
   { path: '/process' },
+  { path: '/pricing' },
   { path: '/start' },
   { path: '/faq' },
   { path: '/privacy-policy' },
