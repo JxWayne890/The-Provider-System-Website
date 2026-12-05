@@ -71,7 +71,7 @@ export const carePlan = {
 export const pricingFaq = [
     {
         q: 'What is the free website preview?',
-        a: 'Tell us your business name and city. We build a real preview of what your new homepage could look like and send you a private link, usually within two business days. No cost and no obligation.',
+        a: 'Type your business on our homepage and answer a few quick questions. We build your full website, with a page for each service and town you serve, and email you a private link, usually within a few minutes. The preview stays up for 3 days. No cost and no obligation.',
     },
     {
         q: 'Do I own my website?',
