@@ -36,7 +36,7 @@ export default function PricingPage() {
                 schemas={schemas}
             />
             <section className="noise relative isolate overflow-hidden bg-ink pb-8 pt-40 md:pt-48">
-                <div className="absolute -left-40 top-10 -z-10 h-[30rem] w-[30rem] rounded-full bg-ember/20 blur-[140px]" aria-hidden="true" />
+                <div className="absolute -left-40 top-10 -z-10 h-[30rem] w-[30rem] [background:radial-gradient(circle,rgba(255,106,26,0.26),transparent_68%)]" aria-hidden="true" />
                 <div className="grid-field absolute inset-0 -z-10 opacity-70" aria-hidden="true" />
                 <div className="wide-shell">
                     <p className="eyebrow">Pricing</p>

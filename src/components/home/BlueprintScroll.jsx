@@ -42,7 +42,7 @@ export default function BlueprintScroll() {
     const active = p < 0.3 ? 0 : p < 0.5 ? 1 : p < 0.8 ? 2 : 3;
 
     return (
-        <section ref={ref} className="relative h-[340vh] bg-ink" aria-labelledby="blueprint-title">
+        <section ref={ref} className="relative h-[250vh] bg-ink" aria-labelledby="blueprint-title">
             <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
                 <div className="blueprint-field absolute inset-0 opacity-50" style={{ opacity: 0.6 - wipe * 0.4 }} aria-hidden="true" />
                 <div className="wide-shell relative grid w-full items-center gap-10 lg:grid-cols-[0.62fr_1.38fr] lg:gap-16">
@@ -125,7 +125,7 @@ export default function BlueprintScroll() {
 
                             {/* live badge */}
                             <div
-                                className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-black/70 px-3 py-1.5 font-data text-[0.68rem] text-bone backdrop-blur"
+                                className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-black/70 px-3 py-1.5 font-data text-[0.68rem] text-bone"
                                 style={{ opacity: live, transform: `translateY(${(1 - live) * -10}px)` }}
                             >
                                 <span className="relative flex h-2 w-2">
@@ -142,7 +142,7 @@ export default function BlueprintScroll() {
                             return (
                                 <div
                                     key={s.k}
-                                    className="absolute hidden items-center gap-3 whitespace-nowrap rounded-2xl border border-white/10 bg-[#0B0E16]/90 py-2.5 pl-2.5 pr-4 shadow-lift backdrop-blur md:flex"
+                                    className="absolute hidden items-center gap-3 whitespace-nowrap rounded-2xl border border-white/10 bg-[#0B0E16]/90 py-2.5 pl-2.5 pr-4 shadow-lift md:flex"
                                     style={{ left: s.x, right: s.r, top: s.y, opacity: local, transform: `scale(${0.8 + local * 0.2}) translateY(${(1 - local) * 16}px)` }}
                                     aria-hidden="true"
                                 >

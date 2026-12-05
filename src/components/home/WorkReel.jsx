@@ -1,8 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../../data/projects';
-import { useScrollProgress } from '../fx';
 
 const ORDER = [
     'total-quality-plumbing',
@@ -19,7 +18,7 @@ const ORDER = [
 
 const reel = ORDER.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
 
-function Card({ project, index }) {
+const Card = memo(function Card({ project, index }) {
     return (
         <article className="group relative w-[84vw] flex-none snap-center sm:w-[30rem] lg:w-[40rem]">
             <div className="relative overflow-visible">
@@ -32,7 +31,7 @@ function Card({ project, index }) {
                         className="h-full w-full object-cover object-top transition duration-[1.4s] ease-out group-hover:scale-[1.04]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-80" />
-                    <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 font-data text-[0.65rem] tracking-[0.16em] text-bone backdrop-blur">
+                    <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 font-data text-[0.65rem] tracking-[0.16em] text-bone">
                         {String(index + 1).padStart(2, '0')} / {String(reel.length).padStart(2, '0')}
                     </span>
                 </div>
@@ -62,17 +61,39 @@ function Card({ project, index }) {
             </div>
         </article>
     );
-}
+});
 
 export default function WorkReel() {
-    const [ref, p] = useScrollProgress();
+    const ref = useRef(null);
     const trackRef = useRef(null);
     const [distance, setDistance] = useState(0);
+
+    // Move the reel straight from the scroll position: no React re-render per frame.
+    useEffect(() => {
+        const section = ref.current;
+        const track = trackRef.current;
+        if (!section || !track || !distance) return undefined;
+        let raf = 0;
+        let last = -1;
+        const update = () => {
+            raf = 0;
+            const r = section.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > window.innerHeight) return;
+            const total = r.height - window.innerHeight;
+            const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+            const x = Math.round(-p * distance);
+            if (x !== last) { track.style.transform = `translate3d(${x}px,0,0)`; last = x; }
+        };
+        const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+    }, [distance]);
 
     useLayoutEffect(() => {
         const el = trackRef.current;
         if (!el) return undefined;
-        const measure = () => setDistance(Math.max(0, el.scrollWidth - window.innerWidth + 64));
+        const measure = () => { const d = Math.max(0, el.scrollWidth - window.innerWidth + 64); setDistance((prev) => (Math.abs(prev - d) < 2 ? prev : d)); };
         measure();
         const ro = new ResizeObserver(measure);
         ro.observe(el);
@@ -97,10 +118,10 @@ export default function WorkReel() {
     return (
         <section aria-labelledby="work-title" className="bg-ink">
             {/* desktop: vertical scroll drives a horizontal reel */}
-            <div ref={ref} className="relative hidden lg:block" style={{ height: `calc(100vh + ${distance}px)` }}>
+            <div ref={ref} className="relative hidden lg:block" style={{ height: `calc(100vh + ${Math.round(distance * 0.6)}px)` }}>
                 <div className="sticky top-0 flex h-[100svh] flex-col justify-center gap-14 overflow-hidden">
                     {header}
-                    <div ref={trackRef} className="flex gap-16 pl-12 will-change-transform" style={{ transform: `translate3d(${-p * distance}px,0,0)` }}>
+                    <div ref={trackRef} className="flex gap-16 pl-12 will-change-transform">
                         {reel.map((project, i) => <Card key={project.slug} project={project} index={i} />)}
                         <div className="w-12 flex-none" />
                     </div>

@@ -79,7 +79,7 @@ export default function Navbar() {
                 aria-label="Primary navigation"
                 className={cn(
                     'mx-auto flex h-[4.25rem] max-w-[96rem] items-center justify-between rounded-full border pl-5 pr-2 transition-all duration-500 sm:pl-6',
-                    scrolled ? 'border-white/10 bg-ink/70 shadow-[0_20px_60px_-20px_rgba(0,0,0,.8)] backdrop-blur-2xl' : 'border-transparent bg-transparent'
+                    scrolled ? 'border-white/10 bg-ink/90 shadow-[0_20px_60px_-20px_rgba(0,0,0,.8)] backdrop-blur-md' : 'border-transparent bg-transparent'
                 )}
             >
                 <Link to="/" aria-label="The Provider System home" className="-my-2 origin-left scale-[0.85] sm:scale-90">
@@ -160,7 +160,7 @@ export default function Navbar() {
 
             {mobileOpen && (
                 <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Navigation menu" className="fixed inset-0 z-[60] overflow-y-auto bg-ink lg:hidden">
-                    <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-ember/20 blur-[120px]" aria-hidden="true" />
+                    <div className="absolute -right-32 -top-32 h-96 w-96 [background:radial-gradient(circle,rgba(255,106,26,0.26),transparent_68%)]" aria-hidden="true" />
                     <div className="relative flex items-center justify-between px-6 py-5">
                         <Link to="/" aria-label="The Provider System home" className="origin-left scale-90"><Logo compact /></Link>
                         <button ref={closeRef} type="button" onClick={() => setMobileOpen(false)} className="grid h-11 w-11 place-items-center rounded-full border border-white/12" aria-label="Close navigation">

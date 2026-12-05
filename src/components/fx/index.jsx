@@ -109,7 +109,9 @@ export function useScrollProgress() {
             raf = 0;
             const r = el.getBoundingClientRect();
             const total = r.height - window.innerHeight;
-            setP(total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0);
+            const next = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+            // only re-render when the change is visible (≈ 400 steps across the scene)
+            setP((prev) => (Math.abs(prev - next) < 0.0025 && next !== 0 && next !== 1 ? prev : next));
         };
         const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
         update();

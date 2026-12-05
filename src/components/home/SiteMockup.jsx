@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { memo, useLayoutEffect, useRef, useState } from 'react';
 import {
     BadgeCheck, Blocks, Bug, Car, Clock, Droplets, Factory, Fence, HardHat, Home, MapPin,
     Phone, ShieldCheck, Snowflake, Sparkles, Star, Trees, TreePine, Truck, Waves, Zap,
@@ -35,18 +35,21 @@ function Scaled({ width, height, children, className = '' }) {
     useLayoutEffect(() => {
         const el = boxRef.current;
         if (!el) return undefined;
-        const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / width));
+        const ro = new ResizeObserver(([entry]) => {
+            const next = entry.contentRect.width / width;
+            setScale((prev) => (Math.abs(prev - next) < 0.001 ? prev : next));
+        });
         ro.observe(el);
         return () => ro.disconnect();
     }, [width]);
     return (
-        <div ref={boxRef} className={`relative w-full overflow-hidden ${className}`} style={{ height: height * scale }}>
+        <div ref={boxRef} className={`relative w-full overflow-hidden ${className}`} style={{ height: height * scale, contain: 'layout paint' }}>
             <div style={{ width, height, transform: `scale(${scale})`, transformOrigin: 'top left' }}>{children}</div>
         </div>
     );
 }
 
-export default function SiteMockup({ brief, style = 'bold', variant = 'desktop', buildKey = 0, building = false, empty = false }) {
+function SiteMockup({ brief, style = 'bold', variant = 'desktop', buildKey = 0, building = false, empty = false }) {
     const t = THEMES[style];
     const [c1, c2] = brief.trade.hue;
     const accent = style === 'classic' ? shade(c1, -0.35) : c1;
@@ -277,3 +280,5 @@ function shade(hex, amt) {
     const b = f(n & 255);
     return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
 }
+
+export default memo(SiteMockup);

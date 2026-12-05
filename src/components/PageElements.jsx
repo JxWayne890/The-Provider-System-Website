@@ -116,7 +116,7 @@ export function SystemReviewCTA({
     return (
         <section className="bg-ink px-5 py-20 sm:px-8 md:py-28 lg:px-12">
             <div className="noise relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-sun/25 bg-gradient-to-br from-sun/[0.12] via-white/[0.02] to-transparent lg:grid lg:grid-cols-[1fr_auto] lg:items-center">
-                <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-ember/25 blur-3xl" aria-hidden="true" />
+                <div className="absolute -right-20 -top-24 h-72 w-72 [background:radial-gradient(circle,rgba(255,106,26,0.33),transparent_68%)]" aria-hidden="true" />
                 <div className="relative p-8 sm:p-10 lg:p-14">
                     <p className="eyebrow mb-5">{eyebrow}</p>
                     <h2 className="font-heading text-3xl font-semibold tracking-[-0.045em] text-bone md:text-5xl">{title}</h2>

@@ -89,7 +89,7 @@ function LeadCard() {
             {leads.map(([n, what, t], i) => (
                 <div
                     key={n}
-                    className={cn('flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur transition-all duration-700', inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0')}
+                    className={cn('flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 transition-all duration-700', inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0')}
                     style={{ transitionDelay: `${i * 260}ms` }}
                 >
                     <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-sun/15 text-sun"><Bell className="h-4 w-4" /></span>
@@ -106,7 +106,7 @@ function LeadCard() {
 
 export function Bento() {
     return (
-        <section className="section-pad bg-ink" aria-labelledby="bento-title">
+        <section className="cv-auto section-pad bg-ink" aria-labelledby="bento-title">
             <div className="wide-shell">
                 <div className="max-w-3xl">
                     <p className="eyebrow">More than a pretty homepage</p>
@@ -178,7 +178,7 @@ export function Pricing() {
     return (
         <section id="pricing" className="section-pad relative overflow-hidden bg-coal" aria-labelledby="pricing-title">
             <div className="absolute inset-x-0 top-0 hairline" aria-hidden="true" />
-            <div className="absolute left-1/2 top-40 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-ember/10 blur-[140px]" aria-hidden="true" />
+            <div className="absolute left-1/2 top-40 h-[30rem] w-[60rem] -translate-x-1/2 [background:radial-gradient(circle,rgba(255,106,26,0.13),transparent_68%)]" aria-hidden="true" />
             <div className="wide-shell relative">
                 <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
                     <div className="max-w-2xl">
@@ -265,7 +265,7 @@ const PROCESS = [
 export function Process() {
     const [ref, inView] = useInView({ threshold: 0.3 });
     return (
-        <section className="section-pad bg-ink" aria-labelledby="process-title">
+        <section className="cv-auto section-pad bg-ink" aria-labelledby="process-title">
             <div className="wide-shell">
                 <p className="eyebrow">What happens next</p>
                 <h2 id="process-title" className="section-title mt-5 max-w-3xl text-bone">
@@ -299,7 +299,7 @@ export const HOME_FAQ = [
 export function FAQ() {
     const [open, setOpen] = useState(0);
     return (
-        <section className="section-pad bg-coal" aria-labelledby="faq-title">
+        <section className="cv-auto relative section-pad bg-coal" aria-labelledby="faq-title">
             <div className="absolute inset-x-0 hairline" aria-hidden="true" />
             <div className="wide-shell grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
                 <div>
@@ -342,7 +342,7 @@ export function FAQ() {
 export function FinalCTA() {
     return (
         <section className="noise relative isolate overflow-hidden bg-ink py-32 md:py-44" aria-labelledby="final-title">
-            <div className="absolute left-1/2 top-1/2 -z-10 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember/25 blur-[160px]" aria-hidden="true" />
+            <div className="absolute left-1/2 top-1/2 -z-10 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 [background:radial-gradient(circle,rgba(255,106,26,0.33),transparent_68%)]" aria-hidden="true" />
             <div className="absolute inset-0 -z-10 grid-field opacity-60" aria-hidden="true" />
             <div className="wide-shell text-center">
                 <p className="eyebrow justify-center">Your competitors are hoping you scroll past this</p>

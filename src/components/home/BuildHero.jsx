@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Loader2, MapPin, Monitor, Smartphone, Sparkles, Star, X } from 'lucide-react';
 import SiteMockup from './SiteMockup';
 import { buildBrief, exampleStream, parseBusiness, randomExample } from '../../lib/buildBrief';
@@ -12,52 +12,49 @@ const STYLES = [
 ];
 
 // Endless, randomized "typing" demo: blink ~2x, type, hold, delete, repeat.
-function useTypewriter(active) {
-    const [state, setState] = useState({ text: '', typing: false });
+// Writes straight to the DOM so the rest of the hero never re-renders while it types.
+function TypewriterText({ active }) {
+    const textRef = useRef(null);
+    const caretRef = useRef(null);
     useEffect(() => {
         if (!active) return undefined;
+        const textEl = textRef.current;
+        const caretEl = caretRef.current;
+        const show = (text, typing) => {
+            if (textEl) textEl.textContent = text;
+            if (caretEl) caretEl.classList.toggle('animate-caret', !typing);
+        };
         const next = exampleStream();
         let word = next();
         let pos = 0;
-        let phase = 'idle';
         let timer;
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const tick = () => {
-            if (phase === 'idle') {
-                phase = 'type';
-            } else if (phase === 'type') {
-                pos += 1;
-                setState({ text: word.slice(0, pos), typing: true });
-                if (pos >= word.length) phase = 'hold';
-                timer = setTimeout(tick, phase === 'hold' ? 2300 : 45 + Math.random() * 55);
-                if (phase === 'hold') setState({ text: word, typing: false });
-                return;
-            } else if (phase === 'hold') {
-                phase = 'delete';
-            } else if (phase === 'delete') {
-                pos -= 1;
-                setState({ text: word.slice(0, pos), typing: pos > 0 });
-                if (pos <= 0) {
-                    word = next();
-                    phase = 'idle';
-                    timer = setTimeout(tick, 1100);
-                    return;
-                }
-                timer = setTimeout(tick, 22);
-                return;
-            }
-            timer = setTimeout(tick, 40);
-        };
-        if (reduce) {
-            // no animation: just rotate a full example every few seconds
-            const rotate = () => { setState({ text: next(), typing: false }); timer = setTimeout(rotate, 3500); };
-            timer = setTimeout(rotate, 0);
-        } else {
-            timer = setTimeout(tick, 1700); // caret blinks a couple of times first
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const rotate = () => { show(next(), false); timer = setTimeout(rotate, 3500); };
+            rotate();
+            return () => clearTimeout(timer);
         }
+        const type = () => {
+            pos += 1;
+            show(word.slice(0, pos), true);
+            if (pos < word.length) timer = setTimeout(type, 45 + Math.random() * 55);
+            else { show(word, false); timer = setTimeout(erase, 2300); }
+        };
+        const erase = () => {
+            pos -= 1;
+            show(word.slice(0, pos), pos > 0);
+            if (pos > 0) timer = setTimeout(erase, 22);
+            else { word = next(); timer = setTimeout(type, 1100); }
+        };
+        show('', false);
+        timer = setTimeout(type, 1700); // caret blinks a couple of times first
         return () => clearTimeout(timer);
     }, [active]);
-    return state;
+    return (
+        <>
+            <span ref={textRef} />
+            <span ref={caretRef} className="ml-0.5 inline-block h-6 w-[2px] animate-caret bg-sun" />
+        </>
+    );
 }
 
 const domainOf = (name) => `${(name || 'yourbusiness').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '').slice(0, 26) || 'yourbusiness'}.com`;
@@ -78,10 +75,9 @@ export default function BuildHero() {
     const inputRef = useRef(null);
     const timers = useRef([]);
 
-    const typewriter = useTypewriter(!input && !focused && !submitted);
     const [chips] = useState(() => { const set = new Set(); while (set.size < 3) set.add(randomExample()); return [...set]; });
 
-    const liveText = submitted || input;
+    const liveText = useDeferredValue(submitted || input);
     const brief = useMemo(() => buildBrief(liveText, place), [liveText, place]);
     const parsed = parseBusiness(liveText);
     const hasBuilt = buildKey > 0;
@@ -114,13 +110,21 @@ export default function BuildHero() {
     useEffect(() => {
         const el = sectionRef.current;
         if (!el || window.matchMedia('(pointer: coarse)').matches) return undefined;
+        const glow = el.querySelector('[data-glow]');
+        let raf = 0;
+        let x = 0;
+        let y = 0;
         const move = (e) => {
             const r = el.getBoundingClientRect();
-            el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-            el.style.setProperty('--my', `${e.clientY - r.top}px`);
+            x = e.clientX - r.left;
+            y = e.clientY - r.top;
+            if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (glow) glow.style.transform = `translate3d(${x - 450}px, ${y - 450}px, 0)`; });
         };
-        el.addEventListener('pointermove', move);
-        return () => el.removeEventListener('pointermove', move);
+        el.addEventListener('pointermove', move, { passive: true });
+        // pause the looping mockup animations while the hero is off screen
+        const io = new IntersectionObserver(([entry]) => el.toggleAttribute('data-offscreen', !entry.isIntersecting));
+        io.observe(el);
+        return () => { el.removeEventListener('pointermove', move); io.disconnect(); cancelAnimationFrame(raf); };
     }, []);
 
     const findOnGoogle = async (q) => {
@@ -165,14 +169,14 @@ export default function BuildHero() {
     return (
         <section
             ref={sectionRef}
-            className="noise relative isolate overflow-hidden bg-ink pb-20 pt-28 md:pt-32 lg:min-h-[100svh] lg:pb-24"
+            className="relative isolate overflow-hidden bg-ink pb-20 pt-28 md:pt-32 lg:min-h-[100svh] lg:pb-24"
             aria-labelledby="hero-title"
         >
             {/* atmosphere */}
             <div className="blueprint-field absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_60%_35%,black_10%,transparent_70%)]" aria-hidden="true" />
-            <div className="spotlight absolute inset-0 -z-10" aria-hidden="true" />
-            <div className="absolute -left-40 top-24 -z-10 h-[38rem] w-[38rem] rounded-full bg-ember/20 blur-[140px]" aria-hidden="true" />
-            <div className="absolute -right-40 bottom-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#2F6BFF]/15 blur-[140px]" aria-hidden="true" />
+            <div data-glow className="pointer-events-none absolute left-0 top-0 -z-10 h-[900px] w-[900px] rounded-full will-change-transform [background:radial-gradient(circle,rgba(255,159,28,0.10),transparent_60%)]" style={{ transform: 'translate3d(30vw, -200px, 0)' }} aria-hidden="true" />
+            <div className="absolute -left-60 -top-10 -z-10 h-[60rem] w-[60rem] [background:radial-gradient(circle,rgba(255,106,26,0.20),transparent_62%)]" aria-hidden="true" />
+            <div className="absolute -bottom-40 -right-60 -z-10 h-[56rem] w-[56rem] [background:radial-gradient(circle,rgba(47,107,255,0.14),transparent_62%)]" aria-hidden="true" />
 
             <div className="wide-shell grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-16">
                 {/* left: the prompt */}
@@ -193,7 +197,7 @@ export default function BuildHero() {
                     >
                         <label htmlFor="biz" className="sr-only">Your business name and city</label>
                         <div className={cn(
-                            'group/field relative flex items-center gap-2 rounded-full border bg-white/[0.04] p-2 pl-6 backdrop-blur-xl transition duration-300',
+                            'group/field relative flex items-center gap-2 rounded-full border bg-[#0d0f16] p-2 pl-6 transition duration-300',
                             focused ? 'border-sun/60 shadow-glow' : 'border-white/12'
                         )}>
                             <Sparkles className="h-5 w-5 flex-none text-sun" aria-hidden="true" />
@@ -212,8 +216,11 @@ export default function BuildHero() {
                                 />
                                 {!input && (
                                     <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-lg text-fog/70 sm:text-xl" aria-hidden="true">
-                                        {focused ? 'Business name, city' : typewriter.text}
-                                        <span className={cn('ml-0.5 inline-block h-6 w-[2px] bg-sun', !typewriter.typing && 'animate-caret')} />
+                                        {focused ? (
+                                            <>Business name, city<span className="ml-0.5 inline-block h-6 w-[2px] animate-caret bg-sun" /></>
+                                        ) : (
+                                            <TypewriterText active={!submitted} />
+                                        )}
                                     </span>
                                 )}
                             </div>
@@ -372,7 +379,7 @@ function GoogleMatch({ lookup, onChoose, onDismiss }) {
     }
     if (lookup.status !== 'done' || !lookup.results.length) return null;
     return (
-        <div className="mt-6 animate-rise rounded-3xl border border-white/10 bg-white/[0.035] p-4 backdrop-blur-xl" aria-live="polite">
+        <div className="mt-6 animate-rise rounded-3xl border border-white/10 bg-[#0d0f16] p-4" aria-live="polite">
             <div className="flex items-center justify-between px-1">
                 <p className="font-heading text-lg font-semibold text-bone">Is this you?</p>
                 <button type="button" onClick={onDismiss} className="rounded-full p-1.5 text-fog transition hover:bg-white/10 hover:text-bone" aria-label="None of these are me">
@@ -463,7 +470,7 @@ function ClaimBar({ brief, style, raw, place }) {
     return (
         <div className="wide-shell mt-16 lg:mt-20">
             <div className="relative animate-rise overflow-hidden rounded-[2rem] border border-sun/25 bg-gradient-to-br from-sun/[0.12] via-white/[0.03] to-transparent p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:p-10">
-                <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-sun/20 blur-3xl" aria-hidden="true" />
+                <div className="absolute -right-40 -top-40 h-[28rem] w-[28rem] [background:radial-gradient(circle,rgba(255,159,28,0.18),transparent_65%)]" aria-hidden="true" />
                 <div className="relative max-w-xl">
                     <p className="font-heading text-3xl font-semibold tracking-[-0.04em] text-bone sm:text-4xl">
                         Like it? <span className="serif ember-text">The real one is free.</span>
