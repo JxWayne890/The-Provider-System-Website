@@ -172,7 +172,7 @@ export const TRADES = [
     },
     {
         key: 'pool',
-        label: 'Pools',
+        label: 'Pool Care',
         words: ['pool', 'spa', 'hot tub'],
         icon: 'Waves',
         hue: ['#1FC8FF', '#A9EEFF'],
