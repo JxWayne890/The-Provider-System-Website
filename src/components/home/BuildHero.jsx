@@ -1,9 +1,8 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Loader2, MapPin, Monitor, Smartphone, Sparkles, Star, X } from 'lucide-react';
 import SiteMockup from './SiteMockup';
-import IntakeForm from './IntakeForm';
 import { buildBrief, exampleStream, parseBusiness, randomExample } from '../../lib/buildBrief';
-import { trackEvent } from '../../lib/analytics';
+import { getLeadAttribution, trackEvent } from '../../lib/analytics';
 import { cn } from '../../lib/cn';
 
 const STYLES = [
@@ -365,7 +364,7 @@ export default function BuildHero() {
                 </div>
             </div>
 
-            {hasBuilt && !building && <IntakeForm key={`${brief.name}|${place?.id || ''}`} brief={brief} style={style} raw={submitted} place={place} />}
+            {hasBuilt && !building && <ClaimBar brief={brief} style={style} raw={submitted} place={place} />}
         </section>
     );
 }
@@ -417,6 +416,87 @@ function GoogleMatch({ lookup, onChoose, onDismiss }) {
                     </li>
                 ))}
             </ul>
+        </div>
+    );
+}
+
+function ClaimBar({ brief, style, raw, place }) {
+    const [email, setEmail] = useState('');
+    const [phone, setPhone] = useState('');
+    const [status, setStatus] = useState('idle');
+    const [error, setError] = useState('');
+
+    const send = async (e) => {
+        e.preventDefault();
+        setStatus('sending');
+        setError('');
+        const message = [
+            'Free website preview request from the homepage live builder.',
+            `Business: ${brief.name}`,
+            `City: ${brief.city || 'not given'}`,
+            `Trade: ${brief.trade.label}`,
+            `Style picked: ${style}`,
+            `Typed: ${raw}`,
+            place ? `Google match: ${place.name} · ${place.address} · ${place.rating ?? '-'}★ (${place.reviewCount ?? 0}) · ${place.website || 'no website listed'}` : 'Google match: none chosen',
+            phone ? `Phone: ${phone}` : '',
+        ].filter(Boolean).join('\n');
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                    name: brief.name,
+                    email,
+                    phone,
+                    inquiryType: 'Free website preview',
+                    message,
+                    source: 'Homepage live builder',
+                    page: '/',
+                    ...getLeadAttribution(),
+                    submittedAt: new Date().toISOString(),
+                    submissionId: `live-${Date.now()}`,
+                }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || 'That did not send.');
+            setStatus('sent');
+            trackEvent('generate_lead', { form_name: 'live_builder' });
+        } catch (err) {
+            setStatus('idle');
+            setError(err.message || 'That did not send. Email theprovidersystem@gmail.com instead.');
+        }
+    };
+
+    return (
+        <div className="wide-shell mt-16 lg:mt-20">
+            <div className="relative animate-rise overflow-hidden rounded-[2rem] border border-sun/25 bg-gradient-to-br from-sun/[0.12] via-white/[0.03] to-transparent p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:p-10">
+                <div className="absolute -right-40 -top-40 h-[28rem] w-[28rem] [background:radial-gradient(circle,rgba(255,159,28,0.18),transparent_65%)]" aria-hidden="true" />
+                <div className="relative max-w-xl">
+                    <p className="font-heading text-3xl font-semibold tracking-[-0.04em] text-bone sm:text-4xl">
+                        Like it? <span className="serif ember-text">The real one is free.</span>
+                    </p>
+                    <p className="mt-3 text-fog">
+                        We’ll design a full custom homepage for {brief.name === 'Your Business' ? 'your business' : brief.name}, built by hand, and send you a private link within two business days. No cost. No obligation.
+                    </p>
+                </div>
+                {status === 'sent' ? (
+                    <p className="relative mt-6 flex items-center gap-3 text-lg font-semibold text-bone lg:mt-0" role="status">
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-sun text-ink"><Check className="h-5 w-5" /></span>
+                        Got it. Watch your inbox.
+                    </p>
+                ) : (
+                    <form onSubmit={send} className="relative mt-6 grid w-full gap-3 sm:grid-cols-[1fr_1fr_auto] lg:mt-0 lg:max-w-2xl">
+                        <label className="sr-only" htmlFor="claim-email">Email</label>
+                        <input id="claim-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="field" autoComplete="email" />
+                        <label className="sr-only" htmlFor="claim-phone">Phone (optional)</label>
+                        <input id="claim-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone (optional)" className="field" autoComplete="tel" />
+                        <button type="submit" disabled={status === 'sending'} className="button-primary whitespace-nowrap">
+                            {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Build my real site'}
+                        </button>
+                        {error && <p className="text-sm text-[#FF8A8A] sm:col-span-3" role="alert">{error}</p>}
+                    </form>
+                )}
+            </div>
         </div>
     );
 }

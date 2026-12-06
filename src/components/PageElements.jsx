@@ -111,7 +111,7 @@ export function SectionHeading({ eyebrow, title, description, align = 'left', da
 export function SystemReviewCTA({
     eyebrow = 'Free website preview',
     title = 'See your new website before you pay a dime.',
-    description = 'Type your business name on our homepage and watch a site build itself in seconds. Like it? Answer a few questions and we build your full website and email you a private link, usually in a few minutes.',
+    description = 'Type your business name on our homepage and watch a site build itself in seconds. Like it? We\u2019ll design the real one free and send you a private link within two business days.',
 }) {
     return (
         <section className="bg-ink px-5 py-20 sm:px-8 md:py-28 lg:px-12">

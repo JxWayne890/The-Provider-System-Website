@@ -357,7 +357,7 @@ export function FinalCTA() {
                         </a>
                     </Magnetic>
                 </div>
-                <p className="mt-8 text-sm text-fog">Your full website preview in minutes · No contracts · You own everything</p>
+                <p className="mt-8 text-sm text-fog">Free preview in two business days · No contracts · You own everything</p>
             </div>
         </section>
     );
