@@ -9,7 +9,7 @@ const primaryNav = [
     { label: 'Work', to: '/work' },
     { label: 'Industries', to: '/industries' },
     { label: 'Pricing', to: '/pricing' },
-    { label: 'Playbooks', to: '/playbooks' },
+    { label: 'Guides', to: '/playbooks' },
     { label: 'About', to: '/about' },
 ];
 
@@ -139,9 +139,9 @@ export default function Navbar() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <Link to="/start" className="button-primary hidden !min-h-11 sm:inline-flex">
-                        Free preview <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                    <a href="mailto:theprovidersystem@gmail.com" className="hidden h-10 items-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-medium text-white backdrop-blur transition hover:border-white/30 hover:bg-white/[0.09] sm:inline-flex">
+                        Email us
+                    </a>
                     <button
                         type="button"
                         onClick={() => setMobileOpen(true)}
@@ -177,7 +177,7 @@ export default function Navbar() {
                                 </li>
                             ))}
                         </ul>
-                        <Link to="/start" className="button-primary mt-10 w-full !min-h-14">Get my free preview</Link>
+                        <a href="mailto:theprovidersystem@gmail.com" className="mt-10 inline-flex w-full min-h-14 items-center justify-center rounded-full bg-[#fff] text-base font-semibold text-ink">Email us</a>
                     </div>
                 </div>
             )}

@@ -9,7 +9,7 @@ export const TRADES = [
         icon: 'Home',
         hue: ['#FF6A1A', '#FFC46B'],
         noun: 'roofer',
-        promise: 'Roofs that hold through every Texas storm.',
+        promise: 'Roofs that hold through every storm.',
         cta: 'Get a free roof inspection',
         services: ['Roof replacement', 'Storm & hail repair', 'Insurance claims', 'Gutters'],
         stat: ['Hail season ready', 'Free inspections'],

@@ -12,11 +12,6 @@ const THEMES = {
     classic: { bg: '#F5EFE4', panel: '#EBE2D2', text: '#2A2118', soft: 'rgba(42,33,24,.65)', line: 'rgba(42,33,24,.12)', head: '"Instrument Serif", Georgia, serif', headWeight: 400, track: '-0.01em' },
 };
 
-const SAMPLE_REVIEWS = [
-    { author: 'Sample review', rating: 5, text: 'Showed up on time, explained everything, and the price was exactly what they quoted.' },
-    { author: 'Sample review', rating: 5, text: 'Called in the morning, fixed by lunch. Already told three neighbors about them.' },
-    { author: 'Sample review', rating: 5, text: 'Professional from the first call to the final clean-up. Highly recommend.' },
-];
 
 function Stars({ value = 5, color, size = 12 }) {
     return (
@@ -49,7 +44,7 @@ function Scaled({ width, height, children, className = '' }) {
     );
 }
 
-function SiteMockup({ brief, style = 'bold', variant = 'desktop', buildKey = 0, building = false, empty = false }) {
+function SiteMockup({ brief, style = 'bold', variant = 'desktop', buildKey = 0, building = false, empty = false, still = false }) {
     const t = THEMES[style];
     const [c1, c2] = brief.trade.hue;
     const accent = style === 'classic' ? shade(c1, -0.35) : c1;
@@ -57,7 +52,8 @@ function SiteMockup({ brief, style = 'bold', variant = 'desktop', buildKey = 0, 
     const phone = variant === 'phone';
     const W = phone ? 390 : 1280;
     const H = phone ? 820 : 800;
-    const reviews = brief.reviews?.length ? brief.reviews : SAMPLE_REVIEWS;
+    const reviews = brief.reviews || [];
+    const hasReviews = reviews.length > 0;
     const where = brief.city ? `${brief.city}'s` : 'Your town’s';
     const headline = brief.isReal || brief.name !== 'Your Business'
         ? `${where} most trusted ${brief.trade.noun}.`
@@ -89,7 +85,7 @@ function SiteMockup({ brief, style = 'bold', variant = 'desktop', buildKey = 0, 
                         <span>9:41</span><span style={{ letterSpacing: 2 }}>●●● ▮</span>
                     </div>
                 )}
-                <div className={building ? '' : 'mk-autoscroll'} style={{ '--mk-h': phone ? '-620px' : '-760px' }}>
+                <div className={building || still ? '' : 'mk-autoscroll'} style={{ '--mk-h': phone ? '-620px' : '-760px' }}>
                     {/* nav */}
                     <div style={{ ...anim(0), display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: `${phone ? 16 : 22}px ${pad}px`, borderBottom: `1px solid ${t.line}` }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -117,7 +113,7 @@ function SiteMockup({ brief, style = 'bold', variant = 'desktop', buildKey = 0, 
                         )}
                         <div style={{ position: 'relative' }}>
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 12px', borderRadius: 99, border: `1px solid ${t.line}`, background: t.panel, fontSize: phone ? 11 : 13, fontWeight: 600 }}>
-                                <Stars value={brief.rating || 5} color={style === 'clean' ? '#F5A524' : c1} size={phone ? 10 : 12} />
+                                {brief.rating ? <Stars value={brief.rating} color={style === 'clean' ? '#F5A524' : c1} size={phone ? 10 : 12} /> : <BadgeCheck size={phone ? 12 : 14} color={c1} />}
                                 {brief.rating ? `${brief.rating.toFixed(1)} · ${brief.reviewCount} Google reviews` : `${brief.trade.stat[0]}`}
                             </div>
                             <h1 style={{ fontFamily: t.head, fontWeight: t.headWeight, letterSpacing: t.track, fontSize: phone ? 38 : 68, lineHeight: 0.98, margin: `${phone ? 16 : 22}px 0 0` }}>
@@ -176,18 +172,26 @@ function SiteMockup({ brief, style = 'bold', variant = 'desktop', buildKey = 0, 
                     <div style={{ ...anim(3), padding: `${phone ? 26 : 50}px ${pad}px` }}>
                         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 }}>
                             <div style={{ fontFamily: t.head, fontWeight: t.headWeight, letterSpacing: t.track, fontSize: phone ? 26 : 40 }}>
-                                {brief.reviews?.length ? 'What your customers say' : 'Loved by neighbors'}
+                                {hasReviews ? 'What your customers say' : 'Your Google reviews'}
                             </div>
                             {!phone && brief.rating && (
                                 <div style={{ fontSize: 14, color: t.soft }}><b style={{ color: t.text, fontSize: 22 }}>{brief.rating.toFixed(1)}</b> / 5 on Google</div>
                             )}
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: phone ? '1fr' : 'repeat(3, 1fr)', gap: 14, marginTop: phone ? 16 : 24 }}>
-                            {reviews.slice(0, phone ? 2 : 3).map((r, i) => (
+                            {hasReviews ? reviews.slice(0, phone ? 2 : 3).map((r, i) => (
                                 <div key={i} style={{ padding: phone ? 16 : 22, borderRadius: style === 'classic' ? 6 : 18, background: t.panel, border: `1px solid ${t.line}` }}>
                                     <Stars value={r.rating} color={style === 'clean' ? '#F5A524' : c1} />
                                     <p style={{ fontSize: phone ? 13 : 14.5, lineHeight: 1.55, marginTop: 10, display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>“{r.text}”</p>
                                     <div style={{ fontSize: 12, color: t.soft, marginTop: 10, fontWeight: 600 }}>— {r.author}</div>
+                                </div>
+                            )) : [0, 1, 2].slice(0, phone ? 2 : 3).map((i) => (
+                                // No invented reviews: an empty slot that shows where their real ones will go.
+                                <div key={i} style={{ padding: phone ? 16 : 22, borderRadius: style === 'classic' ? 6 : 18, border: `1.5px dashed ${t.line.replace(/[\d.]+\)$/, '.28)')}`, minHeight: phone ? 96 : 150 }}>
+                                    <div style={{ height: 10, width: '38%', borderRadius: 6, background: t.line }} />
+                                    <div style={{ height: 9, width: '92%', borderRadius: 6, background: t.line, marginTop: 16 }} />
+                                    <div style={{ height: 9, width: '80%', borderRadius: 6, background: t.line, marginTop: 9 }} />
+                                    <div style={{ fontFamily: '"Geist Mono", monospace', fontSize: 11, letterSpacing: '.12em', color: t.soft, marginTop: 16 }}>YOUR REVIEWS, PULLED IN</div>
                                 </div>
                             ))}
                         </div>
@@ -236,7 +240,7 @@ function SiteMockup({ brief, style = 'bold', variant = 'desktop', buildKey = 0, 
     );
 }
 
-function Wire({ phone }) {
+export function Wire({ phone = false }) {
     const s = 'rgba(140,180,255,.35)';
     return (
         <svg viewBox={phone ? '0 0 390 820' : '0 0 1280 800'} className="absolute inset-0 h-full w-full" fill="none" stroke={s} strokeWidth={phone ? 1.4 : 1.6} strokeDasharray="6 6">

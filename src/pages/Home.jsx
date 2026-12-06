@@ -1,10 +1,10 @@
 import SEO from '../components/SEO';
 import { buildFAQSchema, buildOrganizationSchema } from '../components/SchemaMarkup';
-import BuildHero from '../components/home/BuildHero';
-import BlueprintScroll from '../components/home/BlueprintScroll';
-import WorkReel from '../components/home/WorkReel';
-import GradeMySite from '../components/home/GradeMySite';
-import { Bento, FAQ, FinalCTA, HOME_FAQ, Pricing, Process, TradeMarquee } from '../components/home/HomeSections';
+import HeroLive from '../components/home/HeroLive';
+import ProofFrame from '../components/home/ProofFrame';
+import IndustryCards from '../components/home/IndustryCards';
+import { ContactCTA, PricingSection } from '../components/home/PricingContact';
+import { FAQ, HOME_FAQ } from '../components/home/HomeSections';
 import { packages } from '../data/pricing';
 
 const BASE = 'https://theprovidersystem.com';
@@ -47,23 +47,19 @@ const schemas = [
 
 export default function Home() {
     return (
-        <main id="top">
+        <main>
             <SEO
                 title="Website Design for Service Businesses in Texas | The Provider System"
                 description="Custom websites for roofers, plumbers, HVAC, electricians and other service businesses in Texas. Built to rank on Google and make your phone ring. From $497, or $99 to start. See your free preview."
                 url="/"
                 schemas={schemas}
             />
-            <BuildHero />
-            <TradeMarquee />
-            <BlueprintScroll />
-            <WorkReel />
-            <Bento />
-            <GradeMySite />
-            <Pricing />
-            <Process />
+            <HeroLive />
+            <ProofFrame />
+            <IndustryCards />
+            <PricingSection />
             <FAQ />
-            <FinalCTA />
+            <ContactCTA />
         </main>
     );
 }
