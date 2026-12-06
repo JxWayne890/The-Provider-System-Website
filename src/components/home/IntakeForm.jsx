@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, ImagePlus, Loader2, Plus, X } from 'lucide-react';
 import { getLeadAttribution, trackEvent } from '../../lib/analytics';
 import { cn } from '../../lib/cn';
@@ -6,53 +6,6 @@ import { cn } from '../../lib/cn';
 // Where the build agent lives. Without it, requests fall back to the contact email
 // so nothing is lost while the agent isn't deployed.
 const INTAKE_URL = import.meta.env.VITE_INTAKE_URL || '';
-const TURNSTILE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
-
-// A random id this browser keeps (local storage + cookie) so one person can't
-// collect free previews by refreshing. It identifies the browser, not the person.
-function deviceId() {
-    try {
-        const fromCookie = document.cookie.match(/(?:^|; )tps_did=([a-zA-Z0-9-]{16,64})/)?.[1];
-        let id = localStorage.getItem('tps_did') || fromCookie;
-        if (!id) id = crypto.randomUUID();
-        localStorage.setItem('tps_did', id);
-        document.cookie = `tps_did=${id}; Max-Age=31536000; Path=/; SameSite=Lax; Secure`;
-        return id;
-    } catch {
-        return '';
-    }
-}
-
-// Cloudflare Turnstile: an invisible "are you human" check. Only loads when a site key is set.
-function useTurnstile(active) {
-    const ref = useRef(null);
-    const [token, setToken] = useState('');
-    useEffect(() => {
-        if (!TURNSTILE_KEY || !active || !ref.current) return undefined;
-        let widget = null;
-        const render = () => {
-            if (!window.turnstile || !ref.current || widget !== null) return;
-            widget = window.turnstile.render(ref.current, {
-                sitekey: TURNSTILE_KEY,
-                appearance: 'interaction-only',
-                theme: 'dark',
-                callback: setToken,
-                'expired-callback': () => setToken(''),
-            });
-        };
-        if (window.turnstile) render();
-        else if (!document.getElementById('cf-turnstile')) {
-            const s = document.createElement('script');
-            s.id = 'cf-turnstile';
-            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-            s.async = true;
-            s.onload = render;
-            document.head.appendChild(s);
-        } else document.getElementById('cf-turnstile').addEventListener('load', render);
-        return () => { if (widget !== null && window.turnstile) window.turnstile.remove(widget); };
-    }, [active]);
-    return { ref, token };
-}
 
 const STEPS = ['Your business', 'Your services', 'Your contact info', 'Your look'];
 const STYLES = [
@@ -113,14 +66,13 @@ export default function IntakeForm({ brief, style: initialStyle, place, raw }) {
     const photoRef = useRef(null);
     const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
 
-    const turnstile = useTurnstile(step === STEPS.length - 1);
     const logoPreview = useMemo(() => (logo ? URL.createObjectURL(logo) : null), [logo]);
 
     const valid = [
         f.business_name.trim().length >= 2 && f.city.trim().length >= 2,
         f.services.length >= 1,
         true,
-        f.contact_name.trim().length >= 1 && /^\S+@\S+\.\S+$/.test(f.contact_email.trim()) && (!TURNSTILE_KEY || !!turnstile.token),
+        f.contact_name.trim().length >= 1 && /^\S+@\S+\.\S+$/.test(f.contact_email.trim()),
     ];
 
     const addService = () => {
@@ -162,8 +114,6 @@ export default function IntakeForm({ brief, style: initialStyle, place, raw }) {
             contact_email: f.contact_email.trim(),
             place_id: place?.id || '',
             company_fax: f.company_fax,
-            device_id: deviceId(),
-            turnstile_token: turnstile.token,
         };
         try {
             if (INTAKE_URL) {
@@ -222,11 +172,11 @@ export default function IntakeForm({ brief, style: initialStyle, place, raw }) {
                 <div className="animate-rise rounded-[2rem] border border-sun/25 bg-gradient-to-br from-sun/[0.12] via-white/[0.03] to-transparent p-8 text-center sm:p-12" role="status">
                     <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-sun text-ink"><Check className="h-7 w-7" /></span>
                     <h3 className="mt-6 font-heading text-3xl font-semibold tracking-[-0.04em] text-bone sm:text-4xl">
-                        {INTAKE_URL ? <>Check your email.</> : <>Got it.</>}
+                        {INTAKE_URL ? <>Your website is being built.</> : <>Got it.</>}
                     </h3>
                     <p className="mx-auto mt-4 max-w-xl text-fog">
                         {INTAKE_URL
-                            ? <>We sent a message to <span className="text-bone">{f.contact_email}</span>. Tap the button in it and we start building your website. Your private link follows, usually within a few minutes. Not there? Check spam.</>
+                            ? <>We just emailed <span className="text-bone">{f.contact_email}</span>. Your private link comes next, as soon as the build is done. It usually takes a few minutes.</>
                             : <>We’ll email your private preview link to <span className="text-bone">{f.contact_email}</span>.</>}
                     </p>
                 </div>
@@ -352,7 +302,6 @@ export default function IntakeForm({ brief, style: initialStyle, place, raw }) {
                                     <Field label="Your name"><input className="field" value={f.contact_name} onChange={set('contact_name')} required autoComplete="name" placeholder="Maria" /></Field>
                                     <Field label="Where should we send it?"><input className="field" type="email" value={f.contact_email} onChange={set('contact_email')} required autoComplete="email" placeholder="you@email.com" /></Field>
                                 </div>
-                                {TURNSTILE_KEY && <div ref={turnstile.ref} className="min-h-0" />}
                                 <input tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 opacity-0" value={f.company_fax} onChange={set('company_fax')} name="company_fax" />
                             </>
                         )}
