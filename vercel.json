@@ -96,6 +96,126 @@
       "permanent": true
     },
     {
+      "source": "/blog/ai-agents-replacing-workflows",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/automate-bookkeeping-invoicing",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/law-firm-automated-client-intake",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/marketing-agency-proposal-automation",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/industries/accounting/custom-saas-development",
+      "destination": "/services/custom-systems",
+      "permanent": true
+    },
+    {
+      "source": "/industries/construction/ai-consulting-strategy",
+      "destination": "/services/ai-growth-systems",
+      "permanent": true
+    },
+    {
+      "source": "/industries/ecommerce/chatbot-development",
+      "destination": "/services/ai-chatbots",
+      "permanent": true
+    },
+    {
+      "source": "/industries/education/ai-workflow-automation",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/industries/education/chatbot-development",
+      "destination": "/services/ai-chatbots",
+      "permanent": true
+    },
+    {
+      "source": "/industries/financial-services/integration-development",
+      "destination": "/services/custom-systems",
+      "permanent": true
+    },
+    {
+      "source": "/industries/fitness-wellness/integration-development",
+      "destination": "/services/custom-systems",
+      "permanent": true
+    },
+    {
+      "source": "/industries/home-services/ai-workflow-automation",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/industries/home-services/business-process-automation",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/industries/home-services/lead-generation-automation",
+      "destination": "/services/lead-generation",
+      "permanent": true
+    },
+    {
+      "source": "/industries/manufacturing-logistics/ai-consulting-strategy",
+      "destination": "/services/ai-growth-systems",
+      "permanent": true
+    },
+    {
+      "source": "/industries/professional-services/ai-consulting-strategy",
+      "destination": "/services/ai-growth-systems",
+      "permanent": true
+    },
+    {
+      "source": "/industries/professional-services/chatbot-development",
+      "destination": "/services/ai-chatbots",
+      "permanent": true
+    },
+    {
+      "source": "/industries/real-estate/integration-development",
+      "destination": "/services/custom-systems",
+      "permanent": true
+    },
+    {
+      "source": "/industries/recruiting-staffing/ai-workflow-automation",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/industries/recruiting-staffing/website-development",
+      "destination": "/services/websites",
+      "permanent": true
+    },
+    {
+      "source": "/industries/restaurants-hospitality/chatbot-development",
+      "destination": "/services/ai-chatbots",
+      "permanent": true
+    },
+    {
+      "source": "/industries/restaurants-hospitality/lead-generation-automation",
+      "destination": "/services/lead-generation",
+      "permanent": true
+    },
+    {
+      "source": "/industries/restaurants-hospitality/website-development",
+      "destination": "/services/websites",
+      "permanent": true
+    },
+    {
+      "source": "/industries/saas-companies/chatbot-development",
+      "destination": "/services/ai-chatbots",
+      "permanent": true
+    },
+    {
       "source": "/services/ai-workflow-automation",
       "destination": "/services/automation",
       "permanent": true
@@ -915,5 +1035,6 @@
       "destination": "/industries/service-businesses",
       "permanent": true
     }
-  ]
+  ],
+  "trailingSlash": false
 }
