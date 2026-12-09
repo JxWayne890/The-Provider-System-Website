@@ -143,6 +143,11 @@ async function main() {
     browser = await puppeteer.launch(browserOpts);
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 800 });
+    // Tell the homepage not to mount the scroll engine while it is being captured, so the
+    // static HTML is the plain React markup (no inline transforms, split words or hidden cues).
+    await page.evaluateOnNewDocument(() => {
+      window.__TPS_PRERENDER__ = true;
+    });
 
     for (const route of routes) {
       try {

@@ -23,7 +23,7 @@ export const projects = [
             'Lead Capture',
             'Structured Data',
         ],
-        liveUrl: 'https://totalqualityplumbingtx.com/',
+        liveUrl: 'https://www.totalqualityplumbingtx.com/',
         livePreview: true,
         preview: {
             desktop: {
@@ -174,7 +174,7 @@ export const projects = [
             'Form Design',
             'Local Structured Data',
         ],
-        liveUrl: 'https://rollerrinkusa.com/',
+        liveUrl: 'https://www.rollerrinkusa.com/',
         livePreview: false,
         preview: {
             desktop: {
@@ -228,7 +228,7 @@ export const projects = [
     },
     {
         slug: 'abilene-commercial',
-        client: 'Abilene Commercial',
+        client: 'Texas Commercial',
         category: 'Commercial Real Estate Platform',
         location: 'Abilene, Texas',
         region: 'West Texas',
@@ -250,20 +250,20 @@ export const projects = [
             'Lead Capture',
             'Content Architecture',
         ],
-        liveUrl: 'https://abilenecommercial.com/',
+        liveUrl: 'https://texas-commercial.com/',
         livePreview: false,
         preview: {
             desktop: {
                 src: '/images/projects/previews/abilene-commercial-desktop.webp',
-                alt: 'Desktop preview of the Abilene Commercial real estate platform.',
+                alt: 'Desktop preview of the Texas Commercial real estate platform.',
             },
             mobile: {
                 src: '/images/projects/previews/abilene-commercial-mobile.webp',
-                alt: 'Mobile preview of the Abilene Commercial website.',
+                alt: 'Mobile preview of the Texas Commercial website.',
             },
         },
         fallback:
-            'The Abilene Commercial preview is unavailable. Open the live site to view the current public property experience.',
+            'The Texas Commercial preview is unavailable. Open the live site to view the current public property experience.',
     },
     {
         slug: 'heart-of-texas-outfitters',

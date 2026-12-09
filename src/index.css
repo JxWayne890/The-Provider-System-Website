@@ -47,6 +47,43 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * /scrollforge/scrollforge.css (loaded in index.html, never edited) ships document-level
+ * defaults for its own pages: dark colour-scheme, its body font shorthand and a ground
+ * colour on <html>. Undo them everywhere, then let the homepage opt back in with
+ * html.tps-film (set by src/pages/Home.jsx while it is mounted).
+ */
+:root:not(.tps-film) {
+  color-scheme: light;
+  background: #F4F7FB;
+  scrollbar-color: auto;
+  scrollbar-width: auto;
+}
+
+:root body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-rendering: auto;
+  transition: none;
+}
+
+:root:not(.tps-film) body {
+  background-color: #F4F7FB;
+  color: #031427;
+}
+
+:root.tps-film {
+  color-scheme: dark;
+  background: #0b0d10;
+}
+
+:root.tps-film body {
+  background-color: #0b0d10;
+  color: #f1ede6;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -54,7 +91,9 @@
   }
 
   body {
-    @apply bg-background text-dark font-body antialiased overflow-x-hidden;
+    @apply bg-background text-dark font-body antialiased;
+    /* clip, not hidden: overflow-x:hidden on body breaks position:sticky (the homepage pins its scroll film) */
+    overflow-x: clip;
     min-width: 320px;
   }
 

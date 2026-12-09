@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ClipboardCheck, PhoneCall, Search, Waypoints } from 'lucide-react';
+import { ArrowRight, Check, ClipboardCheck, Mail, Search, Waypoints } from 'lucide-react';
 import SEO from '../components/SEO';
 import ContactFormSection from '../components/ContactFormSection';
 import { PageHero, SectionHeading } from '../components/PageElements';
@@ -40,9 +40,9 @@ export default function StartPage() {
                             Start the short form
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </a>
-                        <a href="tel:+13252495191" className="button-ghost-dark">
-                            <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                            Call (325) 249-5191
+                        <a href="mailto:theprovidersystem@gmail.com" className="button-ghost-dark">
+                            <Mail className="h-4 w-4" aria-hidden="true" />
+                            Email John
                         </a>
                     </>
                 }
@@ -93,7 +93,7 @@ export default function StartPage() {
             <ContactFormSection
                 theme="dark"
                 heading="Request a practical project review."
-                subheading="Tell John what your business does, where it serves, and what should work better. Use the form, call, or email—whichever is easiest."
+                subheading="Tell John what your business does, where it serves, and what should work better. Use the form or email, whichever is easiest."
             />
         </main>
     );
