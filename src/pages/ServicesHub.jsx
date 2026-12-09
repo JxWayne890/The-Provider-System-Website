@@ -19,8 +19,8 @@ export default function ServicesHub() {
     return (
         <main>
             <SEO
-                title="West Texas Web Design, CRM & Lead Systems"
-                description="Website design, local visibility, lead capture, CRM, and follow-up for West Texas service businesses, with automation, practical AI, and custom tools when needed."
+                title="Services: Websites, CRM, Lead Follow-Up & Booking"
+                description="Every service The Provider System builds for service businesses: websites, local visibility, lead capture, CRM, follow-up, and booking, with automation and custom tools when the work needs them."
                 url="/services"
             />
             <PageHero
