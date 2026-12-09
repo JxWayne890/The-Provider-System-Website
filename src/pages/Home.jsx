@@ -636,8 +636,8 @@ export default function Home() {
                 <div className="close__inner">
                     <h2 id="audit-title" className="close__title">Find out where your leads are leaking.</h2>
                     <p className="close__text">
-                        Send your website. You&apos;ll get a short recorded walkthrough of where your site and
-                        follow-up are losing jobs, and what to fix first. Free.
+                        Send your website. In about a minute you&apos;ll see where it&apos;s losing jobs, and
+                        we&apos;ll email you the full report. Free.
                     </p>
                     <AuditForm />
                 </div>

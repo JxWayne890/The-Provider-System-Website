@@ -17,6 +17,7 @@ The public site makes no promise of rankings, lead volume, revenue, savings, or 
 - `/process` — assess, design, build, launch, and handoff process
 - `/about` — founder and operating principles
 - `/start` — website and lead-flow review request
+- `/audit` — free instant lead-leak audit of a service-business website (findability, trust, contact options, mobile speed)
 - `/faq` — project, ownership, AI, and delivery questions
 
 ## Services
@@ -77,3 +78,4 @@ Project previews use stored desktop and mobile launch screenshots. Current clien
 - Email: theprovidersystem@gmail.com
 - Founder: John W Johnson
 - Website and lead-flow review: https://theprovidersystem.com/start
+- Free lead-leak audit: https://theprovidersystem.com/audit
