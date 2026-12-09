@@ -112,6 +112,8 @@ export default async function handler(req, res) {
     const normalizedPhone = formatPhone(body.phone);
     const normalizedInquiryType = normalizeField(body.inquiryType || 'General inquiry', 120);
     const normalizedMessage = normalizeMessage(body.message, 5000);
+    // The visitor's own site (homepage lead-leak audit). Not named `website`: that field is the honeypot.
+    const normalizedSiteUrl = normalizeField(body.siteUrl, 300);
     const normalizedSource = normalizeField(body.source || 'Website', 80);
     const normalizedPage = normalizeField(body.page || '/start', 500);
     const normalizedLandingPage = normalizeField(body.landingPage, 500);
@@ -147,7 +149,7 @@ export default async function handler(req, res) {
 
     if (!process.env.RESEND_API_KEY) {
         console.error('Contact notification is unavailable: RESEND_API_KEY is not configured.');
-        return res.status(503).json({ error: 'The form is temporarily unavailable. Please call or email directly.' });
+        return res.status(503).json({ error: 'The form is temporarily unavailable. Please email theprovidersystem@gmail.com directly.' });
     }
 
     try {
@@ -158,6 +160,7 @@ export default async function handler(req, res) {
             `Email: ${normalizedEmail}`,
             `Phone: ${normalizedPhone || 'Not provided'}`,
             `Project type: ${normalizedInquiryType}`,
+            ...(normalizedSiteUrl ? [`Website to review: ${normalizedSiteUrl}`] : []),
             '',
             'Project details:',
             normalizedMessage,
@@ -200,12 +203,12 @@ export default async function handler(req, res) {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
             console.error('Resend API error:', data);
-            return res.status(502).json({ error: 'The form could not send. Please call or email directly.' });
+            return res.status(502).json({ error: 'The form could not send. Please email theprovidersystem@gmail.com directly.' });
         }
 
         return res.status(200).json({ success: true });
     } catch (error) {
         console.error('Contact form server error:', error);
-        return res.status(500).json({ error: 'The form could not send. Please call or email directly.' });
+        return res.status(500).json({ error: 'The form could not send. Please email theprovidersystem@gmail.com directly.' });
     }
 }

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, LoaderCircle, Mail, PhoneCall } from 'lucide-react';
+import { AlertCircle, CheckCircle2, LoaderCircle, Mail } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { getLeadAttribution, trackEvent } from '../lib/analytics';
 
@@ -107,10 +107,10 @@ export default function ContactFormSection({
             const isRateLimited = error.status === 429;
             const isTimeout = error.name === 'AbortError';
             setErrorMessage(isRateLimited
-                ? 'Too many requests were received. Please wait a few minutes, call, or email John directly.'
+                ? 'Too many requests were received. Please wait a few minutes, or email John directly.'
                 : isTimeout
-                    ? 'The request took too long to send. Please try again, call, or email John directly.'
-                    : 'The form could not send right now. Please try again, call, or email John directly.');
+                    ? 'The request took too long to send. Please try again, or email John directly.'
+                    : 'The form could not send right now. Please try again, or email John directly.');
             setStatus('error');
             trackEvent('form_error', {
                 form_name: 'project_inquiry',
@@ -161,19 +161,7 @@ export default function ContactFormSection({
                     <p className={cn('mt-5 text-lg leading-8', isDark ? 'text-white/62' : 'text-muted')}>
                         {subheading}
                     </p>
-                    <div className={cn('mt-8 grid gap-4 rounded-2xl border p-5 sm:grid-cols-2', isDark ? 'border-white/10 bg-white/[0.04]' : 'border-primary/10 bg-white')}>
-                        <div className="flex items-start gap-3">
-                            <PhoneCall className={cn('mt-0.5 h-5 w-5 flex-none', isDark ? 'text-sun' : 'text-accent')} aria-hidden="true" />
-                            <div>
-                                <p className={cn('text-sm font-bold', isDark ? 'text-white' : 'text-primary')}>Prefer to call?</p>
-                                <a
-                                    href="tel:+13252495191"
-                                    className={cn('mt-1 block break-all text-sm underline underline-offset-4', isDark ? 'text-white/62' : 'text-muted')}
-                                >
-                                    (325) 249-5191
-                                </a>
-                            </div>
-                        </div>
+                    <div className={cn('mt-8 grid gap-4 rounded-2xl border p-5', isDark ? 'border-white/10 bg-white/[0.04]' : 'border-primary/10 bg-white')}>
                         <div className="flex items-start gap-3">
                             <Mail className={cn('mt-0.5 h-5 w-5 flex-none', isDark ? 'text-sun' : 'text-accent')} aria-hidden="true" />
                             <div>

@@ -1,6 +1,7 @@
-import { ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
+import { AUDIT_CTA_HREF, AUDIT_CTA_LABEL } from '../data/cta';
 
 const serviceLinks = [
     ['Websites', '/services/websites'],
@@ -43,17 +44,13 @@ export default function Footer() {
                             nationwide remote engagements remain available when the fit is right.
                         </p>
                         <div className="mt-8 flex flex-col items-start gap-3">
-                            <Link to="/start" className="button-primary">
-                                Request a website and lead-flow review
+                            <Link to={AUDIT_CTA_HREF} className="button-primary">
+                                {AUDIT_CTA_LABEL}
                                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                             </Link>
-                            <a
-                                href="tel:+13252495191"
-                                className="button-ghost-dark"
-                                aria-label="Call The Provider System at 325 249 5191"
-                            >
-                                <Phone className="h-4 w-4" aria-hidden="true" />
-                                (325) 249-5191
+                            <a href="mailto:theprovidersystem@gmail.com" className="button-ghost-dark">
+                                <Mail className="h-4 w-4" aria-hidden="true" />
+                                theprovidersystem@gmail.com
                             </a>
                         </div>
                     </div>
@@ -113,13 +110,6 @@ export default function Footer() {
                         <Link to="/sms-consent" className="transition hover:text-white">
                             SMS communications
                         </Link>
-                        <a
-                            href="tel:+13252495191"
-                            className="transition hover:text-white"
-                            aria-label="Call The Provider System at 325 249 5191"
-                        >
-                            (325) 249-5191
-                        </a>
                         <a href="mailto:theprovidersystem@gmail.com" className="transition hover:text-white">
                             <Mail className="mr-1.5 inline h-3.5 w-3.5" aria-hidden="true" />
                             theprovidersystem@gmail.com

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import { serviceGroups, services } from '../data/siteContent';
 import { cn } from '../lib/cn';
+import { AUDIT_CTA_HREF, AUDIT_CTA_LABEL } from '../data/cta';
 
 const primaryNav = [
     { label: 'Work', to: '/work' },
@@ -27,6 +28,8 @@ export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [servicesOpen, setServicesOpen] = useState(false);
     const location = useLocation();
+    const isHome = location.pathname === '/';
+    const [overFilm, setOverFilm] = useState(isHome);
     const mobileDialogRef = useRef(null);
     const closeButtonRef = useRef(null);
     const previousFocusRef = useRef(null);
@@ -75,6 +78,32 @@ export default function Navbar() {
         };
     }, [mobileOpen]);
 
+    // On the homepage the bar is transparent while the pinned scroll film (#the-day) is under it.
+    useEffect(() => {
+        if (!isHome) {
+            setOverFilm(false);
+            return undefined;
+        }
+        let frame = 0;
+        const check = () => {
+            frame = 0;
+            const film = document.getElementById('the-day');
+            setOverFilm(film ? film.getBoundingClientRect().bottom > 80 : true);
+        };
+        const onScroll = () => {
+            if (!frame) frame = requestAnimationFrame(check);
+        };
+        check();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            if (frame) cancelAnimationFrame(frame);
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        };
+    }, [isHome]);
+
+    const dark = isHome;
     const closeMenus = () => {
         setServicesOpen(false);
         setMobileOpen(false);
@@ -85,28 +114,28 @@ export default function Navbar() {
 
     return (
         <header className="fixed inset-x-0 top-0 z-50">
-            <div className="bg-primary px-5 py-2 font-data text-[0.62rem] font-bold uppercase tracking-[0.16em] text-white/70">
-                <div className="page-shell flex items-center justify-center gap-4 sm:justify-between">
-                    <span>
-                        San Angelo based <span className="mx-2 text-sun">•</span> Serving West Texas
-                    </span>
-                    <a
-                        href="tel:+13252495191"
-                        className="hidden items-center gap-2 text-white/80 transition hover:text-white sm:inline-flex"
-                        aria-label="Call The Provider System at 325 249 5191"
-                    >
-                        <Phone className="h-3.5 w-3.5 text-sun" aria-hidden="true" />
-                        (325) 249-5191
-                    </a>
+            {!isHome && (
+                <div className="bg-primary px-5 py-2 font-data text-[0.62rem] font-bold uppercase tracking-[0.16em] text-white/70">
+                    <div className="page-shell flex items-center justify-center gap-4 sm:justify-between">
+                        <span>
+                            San Angelo based <span className="mx-2 text-sun">•</span> Serving West Texas
+                        </span>
+                    </div>
                 </div>
-            </div>
+            )}
             <nav
                 aria-label="Primary navigation"
-                className="border-b border-primary/10 bg-background/95 shadow-[0_10px_35px_rgba(8,27,44,0.06)] backdrop-blur-xl"
+                className={cn(
+                    'transition-colors duration-200',
+                    !dark && 'border-b border-primary/10 bg-background/95 shadow-[0_10px_35px_rgba(8,27,44,0.06)] backdrop-blur-xl',
+                    dark && (overFilm
+                        ? 'border-b border-transparent bg-transparent'
+                        : 'border-b border-white/10 bg-[#0b0d10]/95')
+                )}
             >
                 <div className="page-shell flex h-[4.6rem] items-center justify-between">
                     <Link to="/" onClick={closeMenus} aria-label="The Provider System home">
-                        <Logo />
+                        <Logo inverted={dark} />
                     </Link>
 
                     <div className="hidden items-center gap-1 lg:flex">
@@ -117,8 +146,9 @@ export default function Navbar() {
                                 aria-expanded={servicesOpen}
                                 aria-controls="services-menu"
                                 className={cn(
-                                    'flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-semibold text-primary transition hover:bg-white',
-                                    isActive('/services') && 'bg-white text-accent'
+                                    'flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-semibold transition',
+                                    dark ? 'text-white/85 hover:bg-white/10 hover:text-white' : 'text-primary hover:bg-white',
+                                    !dark && isActive('/services') && 'bg-white text-accent'
                                 )}
                             >
                                 Services
@@ -176,8 +206,9 @@ export default function Navbar() {
                                 onClick={closeMenus}
                                 aria-current={isActive(item.to) ? 'page' : undefined}
                                 className={cn(
-                                    'flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-primary transition hover:bg-white',
-                                    isActive(item.to) && 'text-accent'
+                                    'flex min-h-11 items-center rounded-full px-3 text-sm font-semibold transition',
+                                    dark ? 'text-white/85 hover:bg-white/10 hover:text-white' : 'text-primary hover:bg-white',
+                                    !dark && isActive(item.to) && 'text-accent'
                                 )}
                             >
                                 {item.label}
@@ -186,15 +217,18 @@ export default function Navbar() {
                     </div>
 
                     <div className="hidden xl:block">
-                        <Link to="/start" className="button-primary">
-                            Request a website and lead-flow review
+                        <Link to={AUDIT_CTA_HREF} onClick={closeMenus} className="button-primary">
+                            {AUDIT_CTA_LABEL}
                         </Link>
                     </div>
 
                     <button
                         type="button"
                         onClick={() => setMobileOpen(true)}
-                        className="grid h-11 w-11 place-items-center rounded-full border border-primary/15 bg-white text-primary lg:hidden"
+                        className={cn(
+                            'grid h-11 w-11 place-items-center rounded-full border lg:hidden',
+                            dark ? 'border-white/25 bg-white/10 text-white' : 'border-primary/15 bg-white text-primary'
+                        )}
                         aria-label="Open navigation"
                         aria-expanded={mobileOpen}
                     >
@@ -263,8 +297,8 @@ export default function Navbar() {
                             ))}
                         </div>
 
-                        <Link to="/start" onClick={closeMenus} className="button-primary mt-8 w-full">
-                            Request a website and lead-flow review
+                        <Link to={AUDIT_CTA_HREF} onClick={closeMenus} className="button-primary mt-8 w-full">
+                            {AUDIT_CTA_LABEL}
                         </Link>
                     </div>
                 </div>

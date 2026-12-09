@@ -1036,5 +1036,10 @@
       "permanent": true
     }
   ],
-  "trailingSlash": false
+  "trailingSlash": false,
+  "functions": {
+    "api/audit.js": {
+      "maxDuration": 60
+    }
+  }
 }
